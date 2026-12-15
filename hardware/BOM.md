@@ -3,9 +3,9 @@
 Prices are rough USD estimates from late 2026 for **one** instrument. Check current prices
 before ordering. Every fabricated part comes from `out/`, which `cad/build.py` regenerates.
 
-**Estimated total ≈ $570–860**: SendCutSend ≈ $300–380, electronics ≈ $135–170 (carrier PCB and
-its factory assembly included), hardware and consumables ≈ $35–60, and the turned-parts kit
-(§B, guess $100–250). Not included: the hinge (§C, needs a quote) and the thumbwheels (§C, needs
+**Estimated total ≈ $700–880**: SendCutSend ≈ $305–390, electronics ≈ $135–170 (carrier PCB and
+its factory assembly included), hardware and consumables ≈ $35–60, and the movement's catalogue
+parts (§B, ≈ $225 plus about $30 shipping from five suppliers, pack overage included). Not included: the hinge (§C, needs a quote) and the thumbwheels (§C, needs
 a Misumi quote). Tools are listed separately in [§G](#g-tools) (≈ $330 starting from nothing;
 skip whatever you already own).
 
@@ -42,8 +42,9 @@ and quantity, e.g. `gear_sensor_I_32T__brass-040in__qty1.dxf`. The same list is 
 | `hand_needle` | **Copper 110 .032"** | 1 | The answering needle |
 | `hand_cap_rosette` | Brass 260 .040" | 1 | Ø10 centre cap |
 | `hinge_backing_body` | Brass 260 .063" | 1 | **On hold** (`out/sendcutsend_on_hold/`). Strip inside the upper shell's hinge wall; **you tap its four Ø1.6 holes M2** so it is the nut for the hinge screws (ASSEMBLY.md §1.4). SendCutSend's tapping needs parts at least 1 × 1.5", and this strip is 11 mm tall |
-| `hinge_gauge` | **Aluminium 5052 .063"** | 1 | **On hold** (`out/sendcutsend_on_hold/`). **Tool**: checks the hinge's cut and lid-leaf trim, and is the drilling template for the six leaf holes (ASSEMBLY.md §3.7) |
+| `hinge_gauge` | **Aluminium 5052 .063"** | 1 | **On hold** (`out/sendcutsend_on_hold/`). **Tool**: checks the hinge's cut and lid-leaf trim, and is the drilling template for the six leaf holes (ASSEMBLY.md §3.6) |
 | `hand_setting_tool` | **Aluminium 5052 .063"** | 1 | **Tool**: presses each hand flush with its arbor (ASSEMBLY.md §7) |
+| `shaft_jig` | **Aluminium 5052 .063"** | 1 | **Tool**: as thick as P1 and drilled like it; sets the collars on the sensor and knob shafts and gear I on arbor I, and holds the arbor mandrels (ASSEMBLY.md §2) |
 
 **Ordering notes**
 - Add **deburring** to the plates if offered for that thickness. The case parts will be hand-finished anyway.
@@ -54,7 +55,7 @@ and quantity, e.g. `gear_sensor_I_32T__brass-040in__qty1.dxf`. The same list is 
 - The four `_T` gears are tight alternates of the hand and needle gears, with standard teeth: the gears
   as ordered already run at SendCutSend's worst-case cut, so the alternates only take out play if the
   cut comes out thin (ASSEMBLY.md §11). The thumbwheels are bought gears (§C).
-- Fits are sized for SendCutSend's ±0.13 mm. Shafts run in turned bushings, not in the cut
+- Fits are sized for SendCutSend's ±0.13 mm. Shafts run in KWM brass bushings, not in the cut
   holes, so nothing needs reaming (ASSEMBLY.md §1).
 - **Gear precision upgrade (optional).** The laser-cut gears are fine for this slow, hand-turned
   mechanism: 0.22–0.36 mm of backlash at the pitch circle, under 2° of play at a hand (symbols are
@@ -62,27 +63,36 @@ and quantity, e.g. `gear_sensor_I_32T__brass-040in__qty1.dxf`. The same list is 
   If you want tighter meshing, send the same `gear_*` DXFs to a wire-EDM service
   (e.g. Xometry, PCBWay) for about ±0.01 mm teeth. No design change is needed.
 
-## B. Turned-parts kit (CNC turning service)
+## B. Movement parts (catalogue)
 
-Every arbor, shaft, bushing, sleeve, magnet cup and the crown: 31 small brass parts in 15 designs,
-made to exact length with their shoulders so nothing is cut or measured during assembly.
-Upload the files in [`out/turned/`](out/turned) (one `.step` per design, quantity in the
-filename) with its [`README.md`](out/turned/README.md), which is the drawing: every diameter,
-bore and length, the tolerances and the knurl.
+There is no turned-parts kit. Every arbor, shaft, bushing, spacer and the crown is a catalogue part
+that arrives at its final length; nothing is cut or turned. Heights come from DIN 988 shim washers
+(glued collars and loose spacers), flush ends and the laser-cut `shaft_jig` (§A). The CAD lists each
+part with its supplier code in [`out/stock_and_bought_parts.csv`](out/stock_and_bought_parts.csv).
+Prices are late-2026 list prices for the pack you have to buy.
 
-| Service | Notes |
-|---|---|
-| **PCBWay CNC machining** (turning, brass C360) | Recommended: brass C360 and ±0.01 mm on a marked drawing are both in its published capability. Ask for the "tube" rows to be made from precision tube cut to length and faced |
-| A local Swiss-lathe or watch-parts shop | Equally good, especially for the 0.36 mm-wall tubes |
-| Protolabs, Hubs/Protolabs Network, JLCCNC | **Not suitable as-is**: their published minimum walls are 0.5–0.8 mm (JLCCNC also turns H59, not C360). Use them only for the "lathe" rows and buy the "tube" rows as precision tube |
+| Item | Supplier and part | Used | Pack | ≈ $ | Notes |
+|---|---|---|---|---|---|
+| Arbor I: Ø2 × 22 mm 316 stainless dowel pin, ISO 2338 m6 | McMaster **93600A163** | 1 | 5 | 11 | The pin's length isn't critical: its bottom end hangs free in the bay. 93600A249 (20 mm) also fits |
+| Arbor II: 304 stainless precision pipe, OD 2.5 / ID 2.1 ±0.02, 10 mm | Misumi **SPLN2.5-10** | 1 | 1 | 6 | Runs on arbor I with 0.1 mm play |
+| Gauge tube: the same pipe, 11 mm | Misumi **SPLN2.5-11** | 1 (tool) | 1 | 6 | Sets gear I on arbor I with the shaft jig (§2.3) and is arbor III's mandrel |
+| Arbor III: KWM brass bushings **L115** (bore 2.6, 3.0 tall, OD 3.5) ×2 + **L48** (2.6, 2.0, 3.5) | clockworks.com, KWM | 2 + 1 | 20 each | 36 | Glued end to end on the gauge tube: 8.0 mm, runs on arbor II |
+| Needle arbor: KWM **L121** (bore 3.6, 3.0 tall, OD 5.9) ×2 | clockworks.com | 2 | 20 | 18 | Glued end to end on a Ø3.5 drill blank: 6.0 mm, runs on arbor III |
+| Cannon: KWM **L133** (bore 6.0, 3.0 tall, OD 8.7) | clockworks.com | 1 | 20 | 18 | P2's centre bushing; the needle arbor runs in it |
+| Plate bushings: KWM **L90** (bore 2.1, 2.0 tall, OD 3.5), **L28** (3.2, 1.5, 3.5), **L30** (4.2, 1.5, 5.9) | clockworks.com | 1, 6, 6 | 20 each | 54 | Glued flush on glass with Loctite 638, oil sink up (§1.5) |
+| Sensor shafts: Ø3 × 14 mm 316 stainless dowel pin | McMaster **93600A364** | 3 | 25 | 12 | 14 mm, not 12: the shaft has to reach from the magnet to P2 |
+| Knob shafts: Ø4 × 12 mm 316 stainless dowel pin | McMaster **93600A434** | 3 | 10 | 10 | |
+| Thumbwheel sleeves: precision straight spacer, 304 stainless, OD 5 × ID 4 × L 7.4 | Misumi **DWSSS** (configure D5, V4, L7.4) | 3 | 1 | 15 | Steps the Ø4 shaft up to the thumbwheel's 5 mm bore and is the shaft's top end stop. Confirm the code in the configurator |
+| Shim washers DIN 988, A2, **3 × 6**: 0.2 mm ×6, 0.3 ×2, 0.5 ×2, 1.0 ×7 | Accu **HSHN-3-6-0.2-A2**, **-0.3-**, **-0.5-**, **-1-** | 17 | singles | 12 | Sensor-shaft collars (0.4, 2.2, 3.5 mm), the gear spacers on arbors I and II (0.8, 0.3), 3 jig shims and 2 gauge shims for the crown |
+| Shim washers DIN 988, A2, **4 × 8**: 0.2 mm ×6, 0.3 ×1 | Accu **HSHN-4-8-0.2-A2**, **HSHN-4-8-0.3-A2** | 7 | singles | 5 | Knob-shaft collars (0.4 mm) and the gear spacer on arbor III |
+| Sensor magnets: Ø6 × Ø3 hole × 3 mm N38 ring, diametrically magnetised | BuyNeoMagnets **R-06-03-03-DN** | 3 | 10 | 10 | On the sensor shafts' bottom ends, 0.7 mm above the AS5600s. The §4.4 bench test borrows them |
+| Crown: M2 brass high thumb nut, Ø10 knurled, 6 mm | Accu **ZTNM2S-BR** | 1 | 1 | 4 | |
+| Crown stem: M2 × 8 set screw, DIN 913, A2 | e.g. Accu SSF-M2-8-A2 | 1 | 1 | 1 | Loctite 222 in the thumb nut, 3.6 mm proud |
+| Crown retainer: M2 brass hex nut, 4 mm AF | any (the USB breakout's nuts) | 1 | — | — | Inside the wall; sets the crown's 0.6 mm travel |
 
-| Item | Qty | ≈ $ | Notes |
-|---|---|---|---|
-| Turned-parts kit, brass C360 | 1 set | Quote (guess 100–250) | Only the running diameters (★ on the drawing) need 0/−0.02 mm ODs and +0.02/0 bores; everything else, lengths included, is ISO 2768-f (±0.05). Ask for the quote both ways. The plain tubes may be quoted as precision tube cut to length and faced: equally good. Order a spare or two of the bushings and sleeves |
-
-The diameters keep K&S telescoping sizes (3/32", 1/8", 5/32", 3/16", 7/32" with .014" walls), so
-in a pinch the plain tubes and bushings can still be cut from K&S stock. K&S holds about ±0.05 mm,
-which can leave a pair tight: check that each tube slides on the next before cutting.
+**≈ $225** in parts (seven KWM packs are $126 of it, most of each pack spare) plus about $30 of
+shipping. Spare pins, bushings and shims cover a dropped part. KWM bushings come in packs of 20 from
+clockworks.com ("KWM Mechanical Clock Bushings"); all are brass with an oil sink on one end.
 
 ## C. Fasteners and fittings
 
@@ -94,12 +104,10 @@ which can leave a pair tight: check that each tube slides on the next before cut
 | M2 brass hex standoff, **male-female 8 mm**, 4 mm AF, 5 mm stud: **Würth 971080244** (DigiKey 732-12911-ND) | 8 | 5 | Four gear posts (P1 → P2) and four hand posts (P2 → top face): one part. Its 5 mm female thread takes the next post's stud (3.4 mm in) and the top screws |
 | M2 × 8 brass slotted **countersunk** screw, DIN 963, 90° | 3 | 2 | Flush in the floor → spacer → PCB → bay standoff; length includes head. Westfield Fasteners WF35489 (packs of 10) |
 | M2 × 4 brass slotted **countersunk** screw, DIN 963, 90° | 8 | 3 | Four flush in the top face (into the hand posts) and four in the fixed hinge leaf (into the tapped backing strip); length includes head. Model Fixings MF-CS04BR or Westfield WF35483 (packs of 10–15) |
-| **Thumbwheel gear**: Misumi **GEAHB0.8-25-5-A-5** (free-cutting brass, module 0.8, 20° PA, shape A: no hub, 25 teeth, 5 mm face, 5 mm bore H7) | 3 | Quote | One solid gear per knob, on the knob shaft's 5 mm seat with Loctite 638. Misumi's brass range has no 26T and offers a 4 mm bore only up to 23T; the 25T part is in its catalogue, but confirm it in the us.misumi-ec.com cart before ordering (individual accounts pay by card). KHK's brass BSS0.8 gears have a long hub that doesn't fit |
-| Brass hinge, **Guden BR05050404-72**, supplied cut to 63.5 mm | 1 | Quote | .040" sheet, .091" pin, .500" pitch, 1.060" open width. Ask for five knuckles with both end knuckles on one leaf, pin staked, and the other (lid) leaf trimmed to 5.6 mm from the pivot; quote it with the §0 sample. Cutting it from the 72" stock yourself is the fallback (ASSEMBLY.md §3.7). |
+| **Thumbwheel gear**: Misumi **GEAHB0.8-25-5-A-5** (free-cutting brass, module 0.8, 20° PA, shape A: no hub, 25 teeth, 5 mm face, 5 mm bore H7) | 3 | Quote | One solid gear per knob, on its stainless sleeve (§B) with Loctite 638. Misumi's brass range has no 26T and offers a 4 mm bore only up to 23T; the 25T part is in its catalogue, but confirm it in the us.misumi-ec.com cart before ordering (individual accounts pay by card). KHK's brass BSS0.8 gears have a long hub that doesn't fit |
+| Brass hinge, **Guden BR05050404-72**, supplied cut to 63.5 mm | 1 | Quote | .040" sheet, .091" pin, .500" pitch, 1.060" open width. Ask for five knuckles with both end knuckles on one leaf, pin staked, and the other (lid) leaf trimmed to 5.6 mm from the pivot; quote it with the §0 sample. Cutting it from the 72" stock yourself is the fallback (ASSEMBLY.md §3.6). |
 | M1.6 × 4 DIN 963 countersunk screw, 90°, Ø3.0 mm head, brass | 2 | see note | Flush in the lid hinge leaf, so visible. Brass M1.6 is hard to buy in small numbers: ask Model Fixings (they take requests for other sizes) or buy Aspen's box of 300 (ME193, about $170); A2 stainless (Accu SFK-M1.6-4-A2) fits but shows as two small silver heads |
 | M1.6 hex nut, 3.2 mm AF × 1.3 mm (brass, Accu HPN-M1.6-BR), and M1.6 DIN 125 washer, Ø4 × 0.3 (A2 stainless: hidden) | 2 each | 3 | Inside the lid wall |
-| DIN 6799 retaining washer (E-clip), **size 1.5** (for Ø2–2.5 shafts), stainless | 1 (+ spares) | 2 | Holds the crown in, inside the wall. They fly: buy a pack |
-| Ø6 × 2.5 mm **diametrically magnetised** NdFeB magnet (the standard AS5600 magnet; ≤ 2.5 mm thick), e.g. Radial Magnet 8995 | 3 | 5 | Sensor-shaft magnets for the AS5600s; the §4.4 bench test borrows them before they're glued |
 | Ø5 × 4 mm N52 axial magnet, e.g. JC Magnetics JCN52-DSC5-4 | 2 | 2 | Lid closure pair |
 
 The external screws use nominal Ø3.8 mm heads
@@ -151,7 +159,7 @@ header with part numbers. Summary:
 |---|---|---|
 | Matte white (or cream) inkjet vinyl sticker sheet + clear matte laminate | 8 | Generate the dial with Myth Made's symbols (`dial/make_dial.py --art …`), then print `dial/local/dial_print_letter.pdf` or upload `dial/local/dial_1200dpi.png` to a die-cut sticker service. See `dial/README.md`. |
 | Electronics solder (lead-free or 60/40, 0.5–0.8 mm) and flux pen | 10 | PCB and leads only: nothing in the movement is soldered |
-| 5-minute epoxy, Loctite 638 (retaining compound) | 10 | 638 holds every gear, hand, bushing and the cannon; epoxy the magnets |
+| 5-minute epoxy, Loctite 638 (retaining compound), Loctite 222 (low-strength threadlocker) | 17 | 638 holds every gear, hand, bushing, collar and the KWM arbor stacks; epoxy the magnets; 222 on the crown's set screw and nut |
 | Clear UV-curing glue (or watch-crystal cement such as G-S Hypo) + a small UV torch | 8 | Glues the crystal under the top face (ASSEMBLY.md §8) |
 | Clock oil | 6 | |
 | Speaker cloth / fine acoustic mesh (a 60 × 60 mm piece) | 3 | Under the grille ring |
@@ -171,16 +179,17 @@ The instrument talks to this repo's Azure Function (`/api/ask-voice`, `/api/spea
 ## G. Tools
 
 Everything needed to build the instrument, with the assembly step that uses it. Consumables
-(solder, flux, glue, oil, abrasive paper) are in [§E](#e-dial-finish-and-consumables). The two
-laser-cut jigs, `hinge_gauge` and `hand_setting_tool`, come with the SendCutSend order.
+(solder, flux, glue, oil, abrasive paper) are in [§E](#e-dial-finish-and-consumables). The three
+laser-cut jigs, `hinge_gauge`, `hand_setting_tool` and `shaft_jig`, come with the SendCutSend order;
+the gauge tube is in §B.
 
 | Tool | Used for (ASSEMBLY.md) | ≈ $ | Notes |
 |---|---|---|---|
 | Temperature-controlled soldering iron, fine chisel tip (e.g. Pinecil) | §4 module header pins (and the carrier if not factory-assembled), §5 speaker and mic pigtails; releasing a Loctite 638 joint (§11) | 35 | Electronics only |
 | **90° zero-flute (cross-hole) countersink**, ~6 mm (1/4") body, for holes down to 1.6 mm, + T-handle | §1 seven case screw seats, §3 six hinge-leaf seats | 20 | Must be **90°**, not the common US 82°. Finished rim Ø3.8–3.9 mm (M2), Ø3.0–3.1 mm (M1.6) |
-| Digital calipers | §1 measuring the gears and countersink rims, §2 identifying the turned parts | 20 | |
-| **Drill blanks** (HSS gauge pins) **1/8" ×3 and 5/32" ×3**, 25 mm or longer | §1 lining up the bushing pairs while the Loctite cures | 10 | Exactly the shaft diameters; reusable |
-| Rotary tool (Dremel) + reinforced cut-off wheels | Only if you cut the hinge from stock yourself (§3.7) | 50 | Wear safety glasses |
+| Digital calipers | §1 measuring the gears and countersink rims, §2 sorting the movement parts | 20 | |
+| **Metric drill blanks** (HSS gauge pins), 25 mm or longer: **Ø3.2 ×3, Ø4.2 ×3, Ø3.5 ×1** | §1 lining up the bushing pairs while the Loctite cures (exactly the bushing bores); §2.1 the needle arbor's mandrel | 15 | Reusable |
+| Rotary tool (Dremel) + reinforced cut-off wheels | Only if you cut the hinge from stock yourself (§3.6) | 50 | Wear safety glasses |
 | Drill (cordless or drill press), low speed, with **Ø1.8 mm** and **Ø2.4 mm** HSS bits | §3 drilling the hinge leaves through `hinge_gauge` | — | Assumed owned; bits ≈ $5 |
 | Automatic centre punch | Only if you cut the hinge yourself (staking the pin) | 10 | |
 | **M2×0.4 hand tap** + small tap wrench, cutting oil | §1 tapping the hinge backing strip | 10 | Any HSS M2 tap; a spiral-point one is easiest in brass |
@@ -188,15 +197,15 @@ laser-cut jigs, `hinge_gauge` and `hand_setting_tool`, come with the SendCutSend
 | Needle file set | §1 deburring gears and plates, §3 touching up the lid leaf to the gauge | 12 | |
 | 10× loupe | §1 checking the gear teeth for burrs | 5 | |
 | Flat glass plate (or a tile) | §1 flattening and deburring on 600–2000 grit | 5 | |
-| Number drills **#41, #30, #20, #11** (2.44, 3.26, 4.09, 4.85 mm) + a T-handle drill chuck | §3.1 opening a gear bore that comes out tight | 20 | Turned by hand; a #1–#60 set covers them |
+| HSS drills **2.6, 3.1, 3.6, 6.0 mm** + a T-handle drill chuck | §3.1 opening a gear bore that comes out tight | 15 | Turned by hand; a 1–6 mm × 0.1 set covers them |
 | Fibreglass scratch pen | §11 cleaning a Loctite joint back to bare metal | 8 | |
 | Olfa CMP-1 compass circle cutter (or a sharp craft knife) | Cutting out the dial sticker (dial/README.md) | 12 | |
-| Flat-nose pliers or an E-clip applicator | §6 snapping the crown's E-clip on | 8 | |
-| Flat glass sheet (the same one) | §1 bushings flush, §3 gears flush with the arbor ends | — | |
+| 0.9 mm hex key (M2 set screw) | §6.2 the crown's stem | 2 | |
+| Flat glass sheet (the same one) | §1 bushings flush, §2 the shaft jig, §3 gears flush with the arbor ends | — | |
 | Precision screwdrivers (slotted 1.5–2.5 mm) and nut drivers 3.2 mm and 4 mm | M1.6/M2 screws, nuts and hex standoffs throughout | 15 | |
 | Solder wick (desoldering braid), 2 mm | §4.1 removing the MAX98357A's terminal block | 4 | |
 | Flush cutters and a 30 AWG wire stripper | Socket strips, speaker/mic leads, the USB-C cable for J7 | 18 | |
-| Hard-wire cutters (rated for piano wire) or a diamond needle file | §3.6 trimming the X27's Ø1 steel shaft | 12 | Don't use the soft-wire flush cutters on it |
+| Hard-wire cutters (rated for piano wire) or a diamond needle file | §3.5 trimming the X27's Ø1 steel shaft | 12 | Don't use the soft-wire flush cutters on it |
 | Fine tweezers | Nuts, seating P2 on the shaft tips (§6), rocking gears in the tests | 8 | |
 | Multimeter | PCB bring-up and continuity checks (`pcb/README.md`) | 25 | |
 | USB-C data cable and a computer with PlatformIO | First firmware flash (`firmware/README.md`) | — | |

@@ -5,23 +5,28 @@
   "closed_height": 44.95,
   "knob_protrusion": 2.93,
   "levels": [
-   19.216,
-   21.216,
-   23.216,
-   25.216
+   19.116,
+   20.932,
+   22.248,
+   23.564
   ],
   "hands": {
-   "III": 29.9292,
-   "II": 30.660200000000003,
-   "I": 31.391200000000005
+   "III": 29.867,
+   "II": 30.551,
+   "I": 31.3352
   },
-  "cap": 31.772,
-  "crystal_clearance": 1.928,
+  "cap": 31.716,
+  "crystal_clearance": 1.984,
   "x27_body": [
    10.12,
    19.72
   ],
   "as5600_magnet_gap": 0.7,
+  "hand_gaps": {
+   "needle-III": 0.303,
+   "III-II": 0.303,
+   "II-I": 0.403
+  },
   "lid_open_angle": 204.35163803420676,
   "hinge_fabrication_hold": "Purchased hinge reference only: confirm curl/leaf offset, knuckle slots and travel on the actual Guden hinge and update the CAD pivot, mounts and stop before drilling or ordering.",
   "needle_ratio": 2.0,
@@ -83,7 +88,7 @@
   "case_lid: cut-out at (58.6, 12.7) 2.2 mm from a bend line (may distort; clean it up after forming)",
   "case_lid: cut-out at (58.6, -12.7) 2.2 mm from a bend line (may distort; clean it up after forming)"
  ],
- "sendcutsend_files": 27,
+ "sendcutsend_files": 28,
  "gear_mesh": [
   {
    "pair": "knob I \u2192 sensor I",
@@ -155,6 +160,5 @@
    "backlash_tight_mm": 0.276,
    "margin_mm": 0.11
   }
- ],
- "turned_parts": 31
+ ]
 }

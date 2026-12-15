@@ -96,12 +96,14 @@ class StackTests(unittest.TestCase):
         parts = {p.name: p for p in D.arbors()}
         knob_top = parts["shaft_knob"].placed()[0].BoundingBox().zmax
         sensor_top = parts["shaft_sensor_I"].placed()[0].BoundingBox().zmax
-        self.assertAlmostEqual(knob_top - D.Z_P2_TOP, D.KNOB_TIP_PROUD, places=6)
-        self.assertAlmostEqual(sensor_top, D.Z_P2_TOP, places=6)
+        self.assertGreaterEqual(knob_top - D.Z_P2_TOP, 0.5)          # P2 finds the knob shafts first
+        self.assertLess(sensor_top, D.Z_P2_TOP)
+        self.assertGreaterEqual(sensor_top - (D.Z_P2_TOP - D.BUSH_SENSOR.height), 1.0)   # in its P2 bushing
 
     def test_alignment_pins_slide_through_both_bushings(self):
         pins = [p for p in D.tooling() if p.name.startswith("align_pin")]
         bushings = {p.name: p for p in D.arbors() if p.name.startswith("bushing_")}
+        self.assertEqual(len(pins), 2)
         for pin in pins:
             for s in pin.placed():
                 bb = s.BoundingBox()

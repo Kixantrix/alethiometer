@@ -35,7 +35,7 @@ VIEW = (0.55, -0.85, 0.6)          # viewer.js "iso" (CAD frame, z up)
 SIZE = 27.0                         # mm across on the board
 MIN_LEN = 3.0                       # drop visible edges shorter than this (instrument mm)
 PARTS = ("case_lower_tray", "case_upper_shell", "case_lid", "dial_plate_P2", "dial_sticker", "hand_I",
-         "hand_II", "hand_III", "hand_needle", "hand_cap_rosette", "crown_turned", "hinge_leaf_body",
+         "hand_II", "hand_III", "hand_needle", "hand_cap_rosette", "crown_knob", "hinge_leaf_body",
          "hinge_leaf_lid", "knob_I_25T", "knob_II_25T", "knob_III_25T")
 
 

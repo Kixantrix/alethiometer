@@ -64,8 +64,10 @@ GROUPS = [
 HIDDEN_GROUPS = {"tools"}    # laser-cut jigs: shown by the assembly guide, off in Explore
 # Explore shows the jigs laid out beside the instrument (left of it, clear of the opening lid);
 # their placements are where they are used, which the assembly guide animates.
-EXPLORE_OFFSETS = {"hinge_gauge": (-190.0, 0.0, -24.9), "align_pin_1_8": (0.0, -150.0, -14.1),
-                   "align_pin_5_32": (0.0, -150.0, -14.1)}
+EXPLORE_OFFSETS = {"hinge_gauge": (-190.0, 0.0, -24.9), "align_pin_3_2": (0.0, -150.0, -14.1),
+                   "align_pin_4_2": (0.0, -150.0, -14.1), "shaft_jig": (-190.0, -130.0, -17.1),
+                   "jig_shim": (-190.0, -130.0, -16.9), "gauge_tube": (-60.0, -150.0, -20.1),
+                   "mandrel_3_5": (-45.0, -150.0, -19.6)}
 
 
 def view_group(p) -> str:
@@ -94,7 +96,7 @@ def explode_dz(p, zmin: float) -> float:
         return 105.0
     if n.startswith("gear_"):
         return 72.0 + 3.0 * max(0.0, zmin - D.LEVELS[0])
-    if n.startswith(("arbor_", "shaft_", "sleeve_", "knob_", "magnet_")):
+    if n.startswith(("arbor_", "shaft_", "sleeve_", "knob_", "magnet_", "collar_", "spacer_")):
         return 72.0
     if n in ("movement_base_plate_P1", "standoff_gear"):
         return 48.0

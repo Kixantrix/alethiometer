@@ -17,8 +17,8 @@ followed as written, and the guide now shows an order that works.
 | [F10](#f10) | medium | guide updated | The crown stem blocks the carrier if the crown goes in first | 6.1 Carrier into the lower tray; 6.2 Crown |
 | [F4](#f4) | medium | done | P2 had to find seven shaft tips at once | 6.6 Lower P2 onto the shaft tips |
 | [F5](#f5) | medium | done | Speaker and mic leads were soldered in with the movement dangling beside the tray | 4.1 Populate the carrier; 5.4 Speaker; 5.5 Microphone under P2; 6.3 Plug in the speaker and mic leads |
-| [F6](#f6) | medium | done | Six hinge holes were hand-drilled through the finished case | 3.7 Hinge: check it and drill the leaves |
-| [F7](#f7) | low | done | The hinge was cut from 72-inch stock by hand | 3.7 Hinge: check it and drill the leaves |
+| [F6](#f6) | medium | done | Six hinge holes were hand-drilled through the finished case | 3.6 Hinge: check it and drill the leaves |
+| [F7](#f7) | low | done | The hinge was cut from 72-inch stock by hand | 3.6 Hinge: check it and drill the leaves |
 | [F8](#f8) | low | done | The crown corner was held by a loose nut | 1.6 Line up the bushing pairs with drill blanks |
 
 ## F1
@@ -34,8 +34,8 @@ collar is wider than the bushing bore, so the shafts can only go in from P1's si
 
 **Recommendation.** Align with plain drill blanks, exactly the shaft diameters, slid through both plates from above.
 
-**Resolution.** Each plate's bushings are glued flat on glass (chamfer down), the frame is screwed together on its
-standoffs, and three 1/8" and three 5/32" drill blanks (`align_pin_*`, in the tool list) line the
+**Resolution.** Each plate's bushings are glued flat on glass, the frame is screwed together on its
+standoffs, and three Ø3.2 and three Ø4.2 mm drill blanks (`align_pin_*`, in the tool list) line the
 pairs up while the 638 cures (§1.5–1.6). The shafts are fitted once.
 
 Seen in: 1.5 Glue the bushings into P1 and P2; 1.6 Line up the bushing pairs with drill blanks
@@ -104,7 +104,7 @@ Impact: medium · Status: guide updated · Area: Case (§6)
 **Observation.** The crown stem's inner end reaches about 1 mm inside the carrier outline at switch height, so the
 board can't be lowered past an installed crown.
 
-**Recommendation.** Fit the carrier first, then the crown and its E-clip.
+**Recommendation.** Fit the carrier first, then the crown and its inner nut.
 
 **Resolution.** §6.1 and §6.2 are in that order.
 
@@ -121,8 +121,9 @@ coaxed onto all of them together.
 
 **Recommendation.** Lead-in chamfers on the tips and bushing bores, and knob shafts slightly longer.
 
-**Resolution.** The turned kit specifies a 0.2 mm × 45° chamfer on every shaft tip and on one end of every bushing
-bore (fitted chamfer down), and the knob shafts stand 0.6 mm proud of P2 so it picks them up first.
+**Resolution.** The shafts are dowel pins, whose ends come chamfered; the knob shafts stand 0.8 mm proud of P2 and
+the cannon picks up the needle arbor first, so P2 is centred and levelled before the sensor shafts
+have to find their bushings.
 Sensor shafts stay flush: the needle sweeps 0.45 mm above them.
 
 Seen in: 6.6 Lower P2 onto the shaft tips
@@ -156,10 +157,10 @@ hooked over the closed case: the riskiest moment in the build.
 **Recommendation.** Laser-cut the holes in the case blanks and drill only the leaf.
 
 **Resolution.** The holes are laser-cut in the shell and lid walls. The hinge is drilled flat on the bench through
-`hinge_gauge`, which also checks its cut and trim (§3.7); the hooked drill guide is gone. The hinge
+`hinge_gauge`, which also checks its cut and trim (§3.6); the hooked drill guide is gone. The hinge
 is screwed to the lid first, while both sides can be reached.
 
-Seen in: 3.7 Hinge: check it and drill the leaves
+Seen in: 3.6 Hinge: check it and drill the leaves
 
 ## F7
 
@@ -176,7 +177,7 @@ Dremel, stake the pin and file the lid leaf to a scribed line.
 trimmed to 5.6 mm from the pivot, quoted with the §0 sample. The gauge checks it; cutting it
 yourself remains a fallback.
 
-Seen in: 3.7 Hinge: check it and drill the leaves
+Seen in: 3.6 Hinge: check it and drill the leaves
 
 ## F8
 

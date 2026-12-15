@@ -23,7 +23,8 @@ supplier pages, checked in November 2026. Prices are estimates; the free instant
 | [S6](#s6) | v2 carrier with the chips on the board (factory SMT) | every module, socket and header; ~220 joints; 6.35 mm of height | −$0–40 | High (new board) | Checked: see [S6](#s6) |
 | [D1](#d1) | Get the four outstanding quotes before any order | — | — | — | **Yes, first** |
 | [D2](#d2) | Tools in aluminium (P1 kept brass: it's visible) | — | −$5–10 | Low | **Done** (tools) |
-| [D3](#d3) | Relax the turned-part tolerances to what the fits need | — | likely −20–40 % on the kit | Low | **Done** (quote both) |
+| [D3](#d3) | Relax the turned-part tolerances to what the fits need | — | likely −20–40 % on the kit | Low | Superseded by [the no-lathe movement](#no-lathe-movement-dec-2026) |
+| [M1](#no-lathe-movement-dec-2026) | No-lathe movement: catalogue pins, tube, KWM bushings and shims instead of the turned kit | the 31-part turned kit and its quote | ≈ $225 + shipping, a known price instead of a $100–250+ guess | Low–medium | **Done** (Dec 2026) |
 
 Not worth changing (checked): [§N](#n-checked-and-kept).
 
@@ -192,7 +193,7 @@ have recovered, or we design for the AS5600L).
 | Case countersinks (9) and hinge-leaf countersinks (6) | By hand, 90° zero-flute | Known | Can't be bought: SendCutSend countersinks only ≥ .125" aluminium and plastics ([countersinking](https://sendcutsend.com/services/countersinking/)) |
 | P1, P2, overlay, backing strip, gears, cap | SendCutSend laser, brass | Known (instant quote) | Tools in aluminium ([D2](#d2)) |
 | Hands (blued spring steel .015"), needle (copper .032"), crystal (cast acrylic .063") | SendCutSend laser | Known | — |
-| Turned kit (31 parts, 15 designs) | CNC turning service, C360 | **Quote needed** | Relaxed tolerances ([D3](#d3)); plain tubes as cut-and-faced K&S tube |
+| Movement arbors, shafts, bushings, spacers, crown (no turned parts) | McMaster dowel pins, Misumi tube and sleeves, KWM bushings (clockworks.com), Accu shims and thumb nut, BuyNeoMagnets | Known (catalogue, BOM §B) | — |
 | Thumbwheels (3) | Misumi configurable brass spur gear, m0.8 26T, shape A, 5 mm face, Ø4 H7 | **Quote needed** (individual credit-card accounts are allowed; [account types](https://us.misumi-ec.com/service/new-account/)) | Fallback: stack of laser-cut .040" gears, but visibly laminated |
 | Hinge | Guden BR05050404-72, supplied cut and trimmed | **On hold**: curl not dimensioned; needs a sample | None found: solid-brass box hinges (Brusso) are 0.085" thick for mortising, not for .040" walls |
 | DIN 963 brass M1.6 and M2 countersunk screws, M2/M1.6 nuts | [Aspen Fasteners](https://www.aspenfasteners.com/m1-6-0-35-x-4mm-din-963-iso-2009-metric-machine-screws-flat-slot-drive-full-thread-brass/), [Accu](https://accu-components.com/us/countersunk-flat-head-screws/641864-SFK-M2-6-BR) | Known | — |
@@ -200,14 +201,14 @@ have recovered, or we design for the AS5600L).
 | PicoBlade mic and speaker leads | Molex 15134 double-ended cables, 300 mm, cut in half: 0151340503 (5-way), 0151340203 (2-way), DigiKey | Known | — |
 | Electronics modules, X27, battery, switches | Adafruit, Unexpected Maker, DigiKey | Known | S6 |
 | Carrier PCB | JLCPCB / PCBWay | Known | S5 assembly |
-| Magnets, E-clip, foam, dial sticker | Commodity | Known | — |
+| Lid magnets, foam, dial sticker | Commodity | Known | — |
 
 ### D1
 
 **Get the four outstanding quotes before changing or ordering anything.** All but the last are free:
 
 1. **SendCutSend instant quote** for `out/sendcutsend/` (shows at once whether the 8-flange parts go to review).
-2. **Turned kit** at PCBWay/JLCPCB CNC and one US shop, at both tolerance sets in D3.
+2. ~~Turned kit~~: no longer needed; the movement is catalogue parts (BOM §B).
 3. **Misumi** thumbwheel configuration (confirms the brass shape-A 26T/5 mm/Ø4 combination exists).
 4. **Guden** cut-and-trimmed hinge plus a **sample** (a few dollars; it's the critical path for the case).
 
@@ -233,8 +234,45 @@ the **running** diameters need that: shaft and arbor ODs in their bushings, the 
 nested arbor bores (0.08 mm design play). Everything else (lengths, collars, cups, crown, sleeves) is
 fine at ISO 2768-f (±0.05 mm), which keeps hands and gears visibly flush. Ask for both on the quote.
 
-**Done:** the turned-parts drawing (`out/turned/README.md`) marks each running diameter with ★; the
-tight tolerance applies only to those.
+**Done, then superseded:** the turned kit is gone altogether (below).
+
+## No-lathe movement (Dec 2026)
+
+You didn't want to cut anything to length, and the turned kit was the least certain price in the
+build. It is gone: all 31 turned parts are replaced by catalogue parts that arrive at their final
+length, plus glue, shim washers and one new laser-cut jig.
+
+- **Arbors** (0.1 mm diametral play each): arbor I a Ø2 × 22 mm stainless dowel pin (McMaster
+  93600A163); arbor II a Ø2.5 / 2.1 × 10 mm precision tube (Misumi SPLN2.5-10); arbor III three KWM
+  brass bushings glued end to end on a Ø2.5 mandrel (L115 + L115 + L48 = 8 mm, Ø3.5 / 2.6); the
+  needle arbor two KWM L121 (6 mm, Ø5.9 / 3.6); the cannon a KWM L133 (bore 6.0, OD 8.7) glued flush
+  in P2. Each arbor now rests on a loose DIN 988 shim spacer on the gear below it, so the gears stay
+  at their levels whichever way up the instrument is and the hands never rest on one another.
+- **Shafts**: Ø3 × 14 (sensor) and Ø4 × 12 (knob) stainless dowel pins in KWM L28 / L30 bushings;
+  13 KWM plate bushings replace the turned ones. Collars are glued DIN 988 shim stacks.
+- **Thumbwheels** sit on a Misumi Ø5 × Ø4 × 7.4 mm stainless sleeve, which is also the knob shaft's
+  end stop (it replaces the 5 mm seat and the sleeve).
+- **Magnets**: Ø6 × Ø3 × 3 mm diametric rings epoxied flush on the sensor shafts' ends (no cups),
+  0.7 mm above the AS5600s.
+- **Crown**: an M2 brass thumb nut on an M2 set screw, held by an M2 nut inside the wall that sets
+  its 0.6 mm travel (no E-clip).
+- **Fixtures**: `shaft_jig` (aluminium, P1's thickness and hole pattern) sets every collar and gear I;
+  an 11 mm piece of the arbor-II tube is the gauge for arbor I and arbor III's mandrel; the
+  hand-setting tool's holes follow the new arbors. No length is measured.
+
+Levels moved by up to 0.9 mm because the catalogue lengths come in 0.5–1 mm steps: the gears now sit
+at 2.0, 3.8, 5.1 and 6.5 mm above P1's underside (was 2.1, 4.1, 6.1, 8.1) and the cap 2.0 mm under
+the crystal (was 1.9). Centre distances, ratios and the mesh analysis are unchanged. The carrier PCB
+is unchanged. **Cost:** about $225 in parts (seven $18 KWM packs are most of it, mostly spare) plus
+about $30 shipping, ≈ $230–260 delivered, against a $100–250 guess for the kit before set-up
+charges.
+
+**Deviations from the first proposal, all forced by geometry.** The sensor shafts are 14 mm, not
+12 (93600A364: a 12 mm pin can't reach from the magnet to P2). The cannon is 3 mm tall, so the
+needle arbor is two L121 (6 mm, not L121 + L29) and arbor III three bushings to 8 mm (L115 + L115 +
+L48, not L115 + L48 + L48). The P1 centre bushing is a 2 mm L90 standing 0.4 mm proud so gear I can
+run on it. DIN 988 shims start at a 3 mm bore, so the Ø2 and Ø2.5 arbors use loose 3 × 6 shims as
+spacers and arbor I needs no collar. The crown's stem is a set screw so its length can be set.
 
 ---
 
@@ -249,8 +287,8 @@ sites and walked the assembly guide. What it found and what changed:
 | Crown switch B3F-3150 out of stock until 2027 | B3F-3152: same footprint and plunger, slightly firmer |
 | MAX98357A now ships with a terminal block soldered on | Removal step in ASSEMBLY.md §4.1 and pcb/README |
 | X27 #2424 and speaker #1890 out of stock; #1890 only 0.25 W | X27 from multi-packs (tested at §4.4); Same Sky CMS-28468N speaker (0.5 W, 4.6 mm) |
-| Turned kit below most shops' minimum wall | Drawing splits "lathe" and "tube" rows; PCBWay or a Swiss shop |
-| Misumi has no brass 26T thumbwheel with a 4 mm bore | 25T GEAHB0.8-25-5-A-5 (5 mm bore); knob shaft gets a 5 mm seat; wheels protrude 2.9 mm instead of 3.7 |
+| Turned kit below most shops' minimum wall | Drawing split "lathe" and "tube" rows (since replaced by catalogue parts, Dec 2026) |
+| Misumi has no brass 26T thumbwheel with a 4 mm bore | 25T GEAHB0.8-25-5-A-5 (5 mm bore) on a 5 mm sleeve; wheels protrude 2.9 mm instead of 3.7 |
 | "Upload everything" ordered the case twice; held files weren't separated | One file per part in `out/sendcutsend/`; reference flats in `out/flat_patterns/`; hinge-dependent files in `out/sendcutsend_on_hold/` |
 | 38 grille slots inside SendCutSend's bend-distortion zone | Grille ring moved inward (46.2–48.9 mm), now clear; the build checks the rule; flange openings fixed by their mating parts are listed in the order notes |
 | Fasteners not sold as specified | Würth 971080244 M-F standoffs, Ettinger 005.81.0xx spacers, named sources for brass DIN 963 screws; M1.6 options |
@@ -260,16 +298,14 @@ sites and walked the assembly guide. What it found and what changed:
 
 ## N: checked and kept
 
-- **Turned bushings (13).** They're what lets ±0.13 mm laser holes locate shafts to ~0.05 mm. Reaming
-  plate holes instead would add hand work and tooling.
+- **Plate bushings (13, now KWM).** They're what lets ±0.13 mm laser holes locate shafts to
+  0.05–0.1 mm. Reaming plate holes instead would add hand work and tooling.
 - **Analog AS5600 with 6 divider resistors.** All three sensors share one fixed I2C address, so
   digital would need a mux. Analog is the simpler choice.
-- **Three sensor-shaft designs.** They differ only in collar height (each gear sits on its own level).
-  A single shaft plus spacers would add parts.
-- **Knob sleeves (3).** They're the shaft's upward end stop and have to go on after the thumbwheel. A
+- **Sensor shafts.** One pin; each gear's level is its collar's shim stack.
+- **Knob sleeves (3).** They're the thumbwheel's seat and the shaft's upward end stop. A
   thicker thumbwheel would rub P2 on a larger radius and need taller wall notches.
-- **Magnet cups (3).** The Ø6 magnet is wider than the Ø3.2 shaft.
-- **Three tools** (hinge gauge, hand-setting tool, drill blanks). Each removes a measured or
+- **Tools** (hinge gauge, hand-setting tool, shaft jig, gauge tube, drill blanks). Each removes a measured or
   hand-judged step.
 - **Flush countersunk screws.** Hand-countersinking is the only route (see the sourcing table), and
   flush screws were your requirement.

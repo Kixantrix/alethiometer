@@ -414,7 +414,7 @@ function select(rec, fromList = false) {
   const label = manifest.groups.find((g) => g.id === m.group)?.label ?? m.group;
   const rows = [
     ['Layer', label],
-    ['Kind', { scs: 'laser cut (SendCutSend)', 'scs-bent': 'laser cut + bent (SendCutSend)', stock: 'K&S stock', turned: 'CNC-turned brass (kit)', bought: 'bought' }[m.kind] ?? m.kind],
+    ['Kind', { scs: 'laser cut (SendCutSend)', 'scs-bent': 'laser cut + bent (SendCutSend)', stock: 'stock', bought: 'bought' }[m.kind] ?? m.kind],
     ['Material', m.material],
     ['Spec', m.spec],
     ['Qty', m.qty + (m.qty_extra ? ` (+${m.qty_extra} spare)` : '')],

@@ -1,14 +1,14 @@
 part,qty,grams,material
-case_lower_tray,1,166.2,"brass .040"""
+case_lower_tray,1,166.1,"brass .040"""
 case_lid,1,126.1,"brass .040"""
-case_upper_shell,1,106.9,"brass .040"""
-dial_plate_P2,1,79.4,"brass .063"""
+case_upper_shell,1,107.0,"brass .040"""
+dial_plate_P2,1,78.7,"brass .063"""
 lid_overlay,1,48.9,"brass .040"""
-movement_base_plate_P1,1,48.7,"brass .063"""
+movement_base_plate_P1,1,48.4,"brass .063"""
 pcb_carrier,1,31.8,"FR4 1.6 mm, 2 layers"
-knob_I_25T,1,12.2,"Misumi GEAHB0.8-25-5-A-5: spur gear, module 0.8, 20° PA, free-cutting brass, shape A (no hub), 25 teeth, face width 5 mm, round bore 5 mm H7; Loctite 638 on the knob shaft's seat"
-knob_II_25T,1,12.2,"Misumi GEAHB0.8-25-5-A-5: spur gear, module 0.8, 20° PA, free-cutting brass, shape A (no hub), 25 teeth, face width 5 mm, round bore 5 mm H7; Loctite 638 on the knob shaft's seat"
-knob_III_25T,1,12.2,"Misumi GEAHB0.8-25-5-A-5: spur gear, module 0.8, 20° PA, free-cutting brass, shape A (no hub), 25 teeth, face width 5 mm, round bore 5 mm H7; Loctite 638 on the knob shaft's seat"
+knob_I_25T,1,12.2,"Misumi GEAHB0.8-25-5-A-5: spur gear, module 0.8, 20° PA, free-cutting brass, shape A (no hub), 25 teeth, face width 5 mm, round bore 5 mm H7; Loctite 638 on its sleeve"
+knob_II_25T,1,12.2,"Misumi GEAHB0.8-25-5-A-5: spur gear, module 0.8, 20° PA, free-cutting brass, shape A (no hub), 25 teeth, face width 5 mm, round bore 5 mm H7; Loctite 638 on its sleeve"
+knob_III_25T,1,12.2,"Misumi GEAHB0.8-25-5-A-5: spur gear, module 0.8, 20° PA, free-cutting brass, shape A (no hub), 25 teeth, face width 5 mm, round bore 5 mm H7; Loctite 638 on its sleeve"
 crystal,1,11.6,"clear acrylic .063"""
 hinge_leaf_body,1,9.7,"Guden BR05050404-72 brass hinge, fixed half of ONE cut-to-length assembly; countersink the screw holes 90° in the leaf; Purchased hinge reference only: confirm curl/leaf offset, knuckle slots and travel on the actual Guden hinge and update the CAD pivot, mounts and stop before drilling or ordering."
 hinge_backing_body,1,9.4,"brass .063"""
@@ -16,8 +16,8 @@ motor_X27_168,1,9,"Juken/Switec X27.168 gauge stepper, with internal stop and 4 
 battery,1,7,LiPo 1S 402535 (about 300 mAh) with a JST-PH 2.0 lead and protection circuit
 mcu_ProS3,1,6,Unexpected Maker ProS3[D] (ESP32-S3; Adafruit #6398) + short USB-C cable
 speaker,1,6,"Same Sky CMS-28468N: 28 mm, 8 Ω, 0.5 W (1 W max), 4.6 mm thick, solder pads"
-shaft_knob,3,4.8,brass C360 (CNC turned)
 hinge_leaf_lid,1,4.2,"Guden BR05050404-72 brass hinge, moving half of ONE cut-to-length assembly; countersink the screw holes 90° in the leaf; Purchased hinge reference only: confirm curl/leaf offset, knuckle slots and travel on the actual Guden hinge and update the CAD pivot, mounts and stop before drilling or ordering."
+shaft_knob,3,3.6,"McMaster 93600A434: 316 stainless dowel pin, ISO 2338 m6, Ø4 × 12 mm (pack of 10). Collar glued 1.6002 mm above the bottom end (shaft jig)"
 standoff_bay,3,3.3,M2×12 F-F brass hex standoff
 gear_sensor_I_32T,1,3.1,"brass .040"""
 gear_sensor_II_32T,1,3.1,"brass .040"""
@@ -27,7 +27,6 @@ standoff_hand,4,2.9,"Würth 971080244: M2 M-F brass (nickel-plated) hex standoff
 gear_hand_II_32T,1,2.4,"brass .040"""
 hinge_pin,1,2.3,Included in the purchased hinge; have the supplier retain the pin after cutting
 gear_motor_34T,1,2.2,"brass .040"""
-crown_turned,1,2.1,brass C360 (CNC turned)
 driver_DRV8833,1,2,Adafruit DRV8833 #3297
 amp_MAX98357A,1,2,Adafruit MAX98357A #3006
 gear_hand_I_32T,1,1.9,"brass .040"""
@@ -36,9 +35,8 @@ sensor_AS5600_I,1,1.5,"Adafruit AS5600 #6357, plugged into the carrier"
 sensor_AS5600_II,1,1.5,"Adafruit AS5600 #6357, plugged into the carrier"
 sensor_AS5600_III,1,1.5,"Adafruit AS5600 #6357, plugged into the carrier"
 usb_c_breakout,1,1.5,"Adafruit USB Type C breakout #4090 (wall port), screwed down on two spacers"
-gear_needle_17T,1,1.0,"brass .040"""
-shaft_sensor_III,1,1.0,brass C360 (CNC turned)
-magnet_cup,3,1.0,brass C360 (CNC turned)
+bushing_L30,6,1.0,"KWM brass clock bushing L30 (bore 4.2, height 1.5, OD 5.9 mm; clockworks.com, pack of 20): plate bushing, oil sink up; glued with Loctite 638, the plate face down on glass"
+sleeve_knob,3,1.0,"Misumi DWSSS precision straight spacer, 304 stainless, OD 5 (0/-0.2) × ID 4 (+0.1/+0.3) × L 7.4 ±0.05 (configure D5, V4, L7.4): thumbwheel glued flush with its bottom end, glued on the knob shaft over the collar; its top end is the shaft's end stop, 0.3 mm under P2's bushing"
 module_sockets,1,1,5 mm female header sockets
 mic_INMP441,1,1,"INMP441 I2S MEMS mic module, the round Ø14 mm board (as modelled; not the square one)"
 speaker_foam_ring,1,1,foam ring
@@ -56,32 +54,41 @@ spacer_usb,1,1,M2 nylon spacer 5 mm
 screw_usb,2,1,M2×10 DIN 84 cheese head
 nut_usb,2,1,M2 hex nut
 crown_switch,1,1,Omron (Aratas) B3F-3152 right-angle tactile switch on the carrier (B3F-3150 footprint and plunger)
-crown_eclip,1,1,"DIN 6799 retaining washer (E-clip) size 1.5, stainless"
-shaft_sensor_II,1,0.9,brass C360 (CNC turned)
-shaft_sensor_I,1,0.8,brass C360 (CNC turned)
+crown_knob,1,1,"Accu ZTNM2S-BR: M2 brass high thumb nut, Ø10 knurled, 6 mm long"
+crown_stem,1,1,"M2 × 8 set screw, DIN 913, A2 stainless (e.g. Accu SSF-M2-8-A2): the crown stem, Loctite 222 in the thumb nut, 3.6 mm proud of it"
+crown_nut,1,1,"M2 brass hex nut, 4 mm AF × 1.6 (inside the wall; Loctite 222)"
+gear_needle_17T,1,0.9,"brass .040"""
+arbor_needle,1,0.9,"2 KWM brass bushings glued end to end on a Ø3.5 drill blank (Loctite 638): L121 (3) + L121 (3) = 6 mm, OD 5.9, bore 3.6. Gear flush with the bottom end, hand flush with the top"
+cannon,1,0.8,"KWM brass clock bushing L133 (bore 6, height 3, OD 8.7 mm; clockworks.com, pack of 20): P2's centre bushing, flush with the dial face (glued with the others), standing 1.4 mm below P2; the needle arbor runs in it"
+shaft_sensor_I,1,0.8,"McMaster 93600A364: 316 stainless dowel pin, ISO 2338 m6, Ø3 × 14 mm (pack of 25). Collar glued 1.6002 mm + magnet + 0.2 shim above the bottom end (shaft jig)"
+shaft_sensor_II,1,0.8,"McMaster 93600A364: 316 stainless dowel pin, ISO 2338 m6, Ø3 × 14 mm (pack of 25). Collar glued 1.6002 mm + magnet + 0.2 shim above the bottom end (shaft jig)"
+shaft_sensor_III,1,0.8,"McMaster 93600A364: 316 stainless dowel pin, ISO 2338 m6, Ø3 × 14 mm (pack of 25). Collar glued 1.6002 mm + magnet + 0.2 shim above the bottom end (shaft jig)"
 hand_needle,1,0.7,"copper .032"""
 screw_floor,3,0.7,"M2×8 brass slotted countersunk screw, DIN 963, 90° (length includes head)"
-arbor_I,1,0.6,brass C360 (CNC turned)
-magnet_I,1,0.6,Ø6×2.5 mm diametric NdFeB (AS5600 magnet)
-magnet_II,1,0.6,Ø6×2.5 mm diametric NdFeB (AS5600 magnet)
-magnet_III,1,0.6,Ø6×2.5 mm diametric NdFeB (AS5600 magnet)
+collar_sensor_III,1,0.6,"4 DIN 988 A2 shim washers Ø3×6, 3.5 mm stack (Accu HSHN-3-6-1-A2, Accu HSHN-3-6-1-A2, Accu HSHN-3-6-1-A2, Accu HSHN-3-6-0.5-A2); glued collar: rests on P1, sensor gear III on top"
 spacer_carrier,3,0.6,M2 nylon spacer 2.5 mm
 magnet_body,1,0.6,Ø5×4 mm N52 magnet
 magnet_lid_closure,1,0.6,Ø5×4 mm N52 magnet
 dial_sticker,1,0.5,printed vinyl
 hand_cap_rosette,1,0.5,"brass .040"""
+arbor_I,1,0.5,"McMaster 93600A163: 316 stainless dowel pin, ISO 2338 m6, Ø2 × 22 mm (pack of 5). Gear I glued 12.6002 mm below its top end (shaft jig + gauge tube); the bottom end hangs free in the bay"
+magnet_I,1,0.5,"BuyNeoMagnets R-06-03-03-DN: Ø6 × Ø3 hole × 3 mm N38 ring, diametrically magnetised (pack of 10); epoxied flush with the sensor shaft's bottom end"
+magnet_II,1,0.5,"BuyNeoMagnets R-06-03-03-DN: Ø6 × Ø3 hole × 3 mm N38 ring, diametrically magnetised (pack of 10); epoxied flush with the sensor shaft's bottom end"
+magnet_III,1,0.5,"BuyNeoMagnets R-06-03-03-DN: Ø6 × Ø3 hole × 3 mm N38 ring, diametrically magnetised (pack of 10); epoxied flush with the sensor shaft's bottom end"
 screw_top,4,0.5,"M2×4 brass slotted countersunk screw, DIN 963, 90° (length includes head)"
-bushing_3_16,6,0.4,brass C360 (CNC turned)
+collar_sensor_II,1,0.4,"3 DIN 988 A2 shim washers Ø3×6, 2.2 mm stack (Accu HSHN-3-6-1-A2, Accu HSHN-3-6-1-A2, Accu HSHN-3-6-0.2-A2); glued collar: rests on P1, sensor gear II on top"
+collar_knob,3,0.4,"2 DIN 988 A2 shim washers Ø4×8, 0.4 mm stack (Accu HSHN-4-8-0.2-A2, Accu HSHN-4-8-0.2-A2); glued collar: rests on P1, the sleeve and thumbwheel on top"
 standoff_corner,1,0.4,M2×4 F-F brass hex standoff
 hand_II,1,0.3,"spring steel .015"""
 hand_III,1,0.3,"spring steel .015"""
-arbor_II,1,0.3,brass C360 (CNC turned)
-bushing_5_32,6,0.3,brass C360 (CNC turned)
-sleeve_knob,3,0.3,brass C360 (CNC turned)
+arbor_III,1,0.3,"3 KWM brass bushings glued end to end on the Ø2.5 gauge tube (Loctite 638): L115 (3) + L115 (3) + L48 (2) = 8 mm, OD 3.5, bore 2.6. Gear flush with the bottom end, hand flush with the top"
 hand_I,1,0.2,"spring steel .015"""
-arbor_III,1,0.2,brass C360 (CNC turned)
-arbor_needle,1,0.2,brass C360 (CNC turned)
-cannon,1,0.2,brass C360 (CNC turned)
+arbor_II,1,0.1,"Misumi SPLN2.5-10: 304 stainless precision thin-walled pipe, OD 2.5 / ID 2.1 ±0.02, 10 mm. Gear II flush with the bottom end, hand II flush with the top"
+bushing_L90,1,0.1,"KWM brass clock bushing L90 (bore 2.1, height 2, OD 3.5 mm; clockworks.com, pack of 20): plate bushing, oil sink up; glued with Loctite 638, the plate face down on glass"
+bushing_L28,6,0.1,"KWM brass clock bushing L28 (bore 3.2, height 1.5, OD 3.5 mm; clockworks.com, pack of 20): plate bushing, oil sink up; glued with Loctite 638, the plate face down on glass"
+spacer_I,1,0.1,"2 DIN 988 A2 shim washers Ø3×6, 0.8 mm stack (Accu HSHN-3-6-0.5-A2, Accu HSHN-3-6-0.3-A2); loose thrust spacer on gear I: the next arbor rests on it"
+spacer_III,1,0.1,"1 DIN 988 A2 shim washer Ø4×8, 0.3 mm stack (Accu HSHN-4-8-0.3-A2); loose thrust spacer on gear III: the next arbor rests on it"
+collar_sensor_I,1,0.1,"2 DIN 988 A2 shim washers Ø3×6, 0.4 mm stack (Accu HSHN-3-6-0.2-A2, Accu HSHN-3-6-0.2-A2); glued collar: rests on P1, sensor gear I on top"
 hinge_body_screw_1,1,0.1,"M2x4 DIN 963 slotted countersunk brass screw, from outside"
 hinge_body_screw_2,1,0.1,"M2x4 DIN 963 slotted countersunk brass screw, from outside"
 hinge_body_screw_3,1,0.1,"M2x4 DIN 963 slotted countersunk brass screw, from outside"
@@ -90,6 +97,6 @@ hinge_lid_screw_1,1,0.1,"M1.6x4 DIN 963 slotted countersunk brass screw, from ou
 hinge_lid_nut_1,1,0.1,"M1.6 brass hex nut, 3.2 mm AF, inside the wall"
 hinge_lid_screw_2,1,0.1,"M1.6x4 DIN 963 slotted countersunk brass screw, from outside"
 hinge_lid_nut_2,1,0.1,"M1.6 brass hex nut, 3.2 mm AF, inside the wall"
-bushing_1_8,1,0.0,brass C360 (CNC turned)
+spacer_II,1,0.0,"1 DIN 988 A2 shim washer Ø3×6, 0.3 mm stack (Accu HSHN-3-6-0.3-A2); loose thrust spacer on gear II: the next arbor rests on it"
 hinge_lid_washer_1,1,0.0,"M1.6 DIN 125 washer, Ø4 × 0.3 mm, A2 stainless (hidden inside the lid wall)"
 hinge_lid_washer_2,1,0.0,"M1.6 DIN 125 washer, Ø4 × 0.3 mm, A2 stainless (hidden inside the lid wall)"

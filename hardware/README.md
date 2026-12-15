@@ -59,8 +59,10 @@ the interpretation aloud.
 - **Three framing hands, set by hand.** Each thumbwheel (one bought solid brass 25-tooth
   gear, module 0.8) drives a 32-tooth sensor gear, which drives a 32-tooth gear on that hand's
   arbor. The arbors
-  are nested brass tubes, like the hour and minute pipes of a clock, CNC-turned to exact length
-  with their shoulders so every gear and hand just pushes on until it stops. The sensor gear turns
+  are nested like the hour and minute pipes of a clock: a stainless dowel pin, a precision
+  stainless tube and stacks of brass clock bushings, all catalogue parts at their final length.
+  Shim washers and flush ends set every height, so every gear and hand just pushes on until it
+  stops. The sensor gear turns
   **1:1** with its hand and carries a magnet over an **AS5600** angle sensor. The firmware
   therefore always knows exactly where every hand points: no homing, no lost counts, and it
   works even if the knobs were turned while the instrument slept. The wheels protrude about
@@ -108,10 +110,10 @@ flowchart LR
 | 3.5 – 5.1 | **carrier PCB** |
 | 5.1 – 17.1 | **electronics bay**: modules on 5 mm sockets (ProS3, 3 × AS5600, DRV8833, amp), LiPo, X27 on its sockets |
 | 17.1 – 18.7 | **P1**, movement base plate (bearings) |
-| 19.2 – 27.2 | **gear space**, four 2 mm levels: hand I / II / III trains, then needle + motor gears; thumbwheels span L0–L2 |
+| 19.1 – 26.7 | **gear space**, four levels stacked on shim spacers (19.1, 20.9, 22.2, 23.6): hand I / II / III trains, then needle + motor gears; thumbwheels span L0–L2 |
 | 26.7 – 28.3 | **P2**, dial plate + sticker |
-| 28.8 – 32.8 | needle, hands III, II, I, cap |
-| 34.7 – 36.3 | crystal, glued under the top face (cap 1.9 mm below it) |
+| 28.8 – 32.7 | needle, hands III, II, I, cap |
+| 34.7 – 36.3 | crystal, glued under the top face (cap 2.0 mm below it) |
 | 36.3 – 37.3 | top face, resting on the hand standoffs |
 | 37.3 – 45.0 | lid |
 
@@ -123,7 +125,7 @@ buys a build where nothing needs desoldering to reflash, probe or replace a part
 
 Get the free quotes before buying anything: SendCutSend's instant quote (it shows at once whether
 the 8-flange case parts go to manual review: SendCutSend says it can't form boxes that close in on
-themselves and publishes no rule for 8-sided trays), the turned kit, the Misumi thumbwheels and
+themselves and publishes no rule for 8-sided trays), the Misumi thumbwheels and
 the carrier assembly ([DESIGN_REVIEW.md D1](DESIGN_REVIEW.md#d1)).
 
 **Hinge fit must be resolved first.** The Guden hinge in CAD is a reference using published
@@ -155,8 +157,10 @@ cutting is a quoted modification with a minimum charge).
 2. **Carrier PCB, assembled:** upload `pcb/fab/alethiometer_carrier_gerbers.zip` with
    `pcb/fab/assembly_bom.csv` and `pcb/fab/assembly_cpl.csv` to PCBWay (turnkey through-hole
    assembly); see [`pcb/README.md`](pcb/README.md#factory-assembly).
-3. **Turned-parts kit:** upload `out/turned/` (STEP files plus its README, which is the drawing)
-   to PCBWay CNC or a Swiss-lathe shop ([BOM.md](BOM.md) §B explains why).
+3. **Movement parts:** dowel pins (McMaster), precision tube, sleeves and the thumbwheels (Misumi),
+   KWM brass bushings (clockworks.com), shim washers and the crown's thumb nut (Accu) and the ring
+   magnets (BuyNeoMagnets): every one a catalogue part at its final length, listed with part
+   numbers in [BOM.md §B](BOM.md#b-movement-parts-catalogue). Nothing is turned or cut.
 4. **Fasteners, electronics:** [BOM.md](BOM.md) §C–D.
 5. **Dial sticker:** [`dial/README.md`](dial/README.md).
 
@@ -208,13 +212,17 @@ python hardware/assembly/check_paths.py
   The shells are screw-fastened through the plate/standoff stack, not retained by a press fit
   (see [ASSEMBLY.md §8](ASSEMBLY.md#what-holds-the-two-shells-together)). Verify stiffness at
   the crown corner, where the fourth floor post is omitted. Fit checks are not a load test.
-- **Permanent mechanical joints.** Gears, hands, bushings and the cannon are fixed with
-  Loctite 638 against turned shoulders and flush ends; nothing in the movement is soldered.
-  These are not designed to come apart. The crown is removable (E-clip). Avoid set screws on
-  the nested thin-wall arbors, which could bind them. See the joint-status table in
+- **Permanent mechanical joints.** Gears, hands, bushings, collars and the KWM arbor stacks are
+  fixed with Loctite 638 on shim stacks and flush ends; nothing in the movement is soldered.
+  These are not designed to come apart. The crown is removable (thumb nut, set screw and an inner
+  nut with Loctite 222). Avoid set screws on the nested thin-wall arbors, which could bind them. See the joint-status table in
   [ASSEMBLY.md §3](ASSEMBLY.md#3-sub-assemblies). Electrical soldering remains necessary.
-- **Turned-parts kit** needs a quote. Its plain tubes have 0.36 mm walls (K&S telescoping sizes);
-  a shop may prefer precision tube cut to length.
+- **Catalogue movement parts.** Nothing is turned, but a few fits are unverified until the parts
+  are in hand: the ring magnets' Ø3 hole on the Ø3 m6 pins (magnet holes are typically ±0.1 mm),
+  the Misumi sleeve's OD tolerance (0/−0.2) in the thumbwheel's 5 mm bore (centre it while the 638
+  cures), the 0.2 mm play of the Ø3 and Ø4 shafts in their KWM bushings (the nearest bores), and
+  the crown thumb nut's exact length. The hand setting tool's hand-II hole bears on a 0.2 mm tube
+  wall.
 - **8-flange trays** may need SendCutSend's manual review (see BOM.md).
 - **Laser-cut module-0.8 gears** in .040" brass are fine at hand-setting speeds and for a gauge
   motor, with 0.22–0.36 mm of designed backlash. Every pair is spaced 0.1 mm wider than
@@ -222,8 +230,8 @@ python hardware/assembly/check_paths.py
   so even a worst-case cut (0.065 mm fat per side) turns freely. Four tight `_T` alternates of
   those gears take play out if the cut comes out thin. `cad/mesh.py` turns every pair through a full revolution in the CAD and
   reports backlash and margins (`out/build_report.json`), and the guide dry-runs the whole train
-  before anything is glued (ASSEMBLY.md §3.1, §11). Shafts run in turned bushings, which locate
-  them to about 0.05 mm. The firmware approaches every needle target from the same direction to
+  before anything is glued (ASSEMBLY.md §3.1, §11). Shafts run in KWM brass bushings, which
+  locate them to 0.05–0.1 mm. The firmware approaches every needle target from the same direction to
   hide the backlash. Wire-EDM gears from the same DXFs are a drop-in upgrade (BOM.md §A).
 - **Fit tolerances** are collected at the top of `cad/design.py` (*Tolerance budget*). They're
   sized for SendCutSend's ±0.13 mm cuts and ±0.25–0.5 mm bends, so parts should assemble
