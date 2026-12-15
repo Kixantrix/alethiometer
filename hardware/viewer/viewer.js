@@ -190,6 +190,17 @@ async function load() {
     + (manifest.dial.source ? ` · dial: ${manifest.dial.source}` : ' · no dial texture')
     + (pcbLoaded ? ` · carrier: ${manifest.pcb.source}` : '');
 
+  const { createParts } = await import(`./parts.js?v=${window.VIEWER_V ?? Date.now()}`);
+  bom = createParts({ root, parts, $, select, frame: frameBox, setPartVisible, syncGroup,
+                      getAssembly: () => assembly, setMode, setView });
+  if (await bom.load()) {
+    $('modeParts').disabled = false;
+    if (location.hash === '#parts') setMode('parts');
+  } else {
+    $('modeParts').disabled = true;
+    $('modeParts').title = 'No parts list yet: run python hardware/viewer/bom_json.py';
+  }
+
   const { createAssembly } = await import(`./assembly.js?v=${window.VIEWER_V ?? Date.now()}`);
   assembly = createAssembly({ root, parts, manifest, lidMatrix, $, state, select, frame: frameBox });
   if (await assembly.load()) {
@@ -204,24 +215,32 @@ async function load() {
 }
 
 // ---------------------------------------------------------------- modes
-let mode = 'explore', assembly = null;
+let mode = 'explore', assembly = null, bom = null;
 
 function setMode(next, stepId) {
   if (next === 'assemble' && !assembly?.loaded) return;
+  if (next === 'parts' && !bom?.loaded) return;
   if (next === mode && !stepId) return;
   mode = next;
+  const fromAssemble = document.body.classList.contains('assemble');
   document.body.classList.toggle('assemble', mode === 'assemble');
   $('explorePanel').hidden = mode !== 'explore';
   $('assemblePanel').hidden = mode !== 'assemble';
+  $('partsPanel').hidden = mode !== 'parts';
   $('modeExplore').classList.toggle('active', mode === 'explore');
   $('modeAssemble').classList.toggle('active', mode === 'assemble');
+  $('modeParts').classList.toggle('active', mode === 'parts');
   resize();
+  if (mode !== 'parts') bom?.leave();
   if (mode === 'assemble') {
     if (state.section) setSection(false);
     assembly.enter(stepId);
-  } else {
+    return;
+  }
+  history.replaceState(null, '', mode === 'parts' ? '#parts' : '#explore');
+  if (mode === 'parts') bom.enter();
+  if (fromAssemble) {                       // back to the explore scene (parts shares it)
     assembly?.leave();
-    history.replaceState(null, '', '#explore');
     dirty = true;
     updateMatrices();
     setView(activeView ?? 'iso');
@@ -567,6 +586,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.metaKey || e.ctrlKey || e.altKey) return;
   else if (e.key === 'a' || e.key === 'A') setMode('assemble');
   else if (e.key === 'e' || e.key === 'E') setMode('explore');
+  else if (e.key === 'p' || e.key === 'P') setMode('parts');
   else if (mode === 'assemble' && e.key === 'ArrowRight') { assembly.next(); e.preventDefault(); }
   else if (mode === 'assemble' && e.key === 'ArrowLeft') { assembly.prev(); e.preventDefault(); }
   else if (mode === 'assemble' && e.key === ' ') { assembly.togglePlay(); e.preventDefault(); }
@@ -580,6 +600,7 @@ window.addEventListener('hashchange', () => {
       assembly.go(assembly.data.steps.findIndex((s) => s.id === m[1]), false);
     }
   } else if (location.hash === '#explore') setMode('explore');
+  else if (location.hash === '#parts') setMode('parts');
 });
 
 // ---------------------------------------------------------------- loop
@@ -601,7 +622,7 @@ renderer.setAnimationLoop(() => {
   const now = performance.now();
   const dt = Math.min(0.1, (now - lastFrame) / 1000);
   lastFrame = now;
-  if (mode === 'explore' && (state.explode !== state.explodeTarget || state.lid !== state.lidTarget)) {
+  if (mode !== 'assemble' && (state.explode !== state.explodeTarget || state.lid !== state.lidTarget)) {
     state.explode = approach(state.explode, state.explodeTarget, 0.14, 0.001);
     state.lid = approach(state.lid, state.lidTarget, 0.1, 0.1);
     dirty = true;

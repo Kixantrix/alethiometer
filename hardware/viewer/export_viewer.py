@@ -475,6 +475,8 @@ def main() -> int:
     sys.path.insert(0, str(HERE.parent / "assembly"))
     import guide  # noqa: E402
     guide.write_viewer_json(parts)
+    import bom_json  # noqa: E402  (BOM.md -> assets/bom.json for the Parts tab)
+    bom_json.main()
 
     tri = sum(m["triangles"] for m in manifest_parts)
     size = sum(f.stat().st_size for f in ASSETS.iterdir()) / 1e6

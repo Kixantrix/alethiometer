@@ -2,7 +2,8 @@
 
 A small local web viewer for the brass alethiometer CAD in [`../cad/`](../cad). Toggle layers
 on and off, explode the stack, open and close the lid, and cut a section to see how it all fits
-together.
+together. The **Assemble** tab plays the step-by-step build, and the **Parts** tab is the bill of
+materials: quantities, sources and prices, with each row highlighting its parts in the model.
 
 ![Exploded view in the viewer](screenshot.jpg)
 
@@ -25,6 +26,7 @@ git-ignored:
 | File | What it is |
 |---|---|
 | `assets/alethiometer.glb` | One mesh per part type in its own frame, tessellated at 0.1 mm (about 2 MB) |
+| `assets/bom.json` | The Parts tab: `../BOM.md`'s tables, each row linked to the model parts it buys. `python hardware/viewer/bom_json.py` refreshes it alone after editing BOM.md. |
 | `assets/parts.json` | For each part: group, kind, material, spec, quantity, colour, Z range, placement matrices, open-lid transform, explode offset. Also the hinge axis, and `pcb`: where `pcb.glb` goes (glTF-to-CAD matrix) and which CAD parts it replaces. |
 | `assets/dial.png` | The dial sticker texture, downscaled to 2048 px. It uses `dial/local/dial_1200dpi.png` (the Myth Made art) if you've generated it, or the committed `dial/dial_1200dpi.png` otherwise. |
 | `assets/pcb.glb` | The real carrier board from `../pcb/alethiometer_carrier.kicad_pcb`: copper, pads and plated holes, soldermask, both silkscreens, and the THT parts soldered to it (about 4 MB). It replaces the plain CAD `pcb_carrier` slab. |

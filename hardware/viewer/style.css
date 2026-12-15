@@ -162,3 +162,28 @@ body.assemble footer .assemble-help { display: inline; }
 .notes.fixes li::before { content: "\2192"; color: #e3a72f; }
 .badge { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; padding: 0 5px;
          border-radius: 3px; background: #1f5560; color: #bfeef4; vertical-align: 2px; }
+
+/* Parts tab */
+.bom-head { padding: 0 12px 8px; }
+.bom-head input { width: 100%; box-sizing: border-box; padding: 5px 8px; background: #1b1610; color: var(--text);
+  border: 1px solid var(--line); border-radius: 4px; }
+.bom { flex: 1; min-height: 0; overflow: auto; padding: 0 12px 12px; font-size: 12px; }
+.bom-total { color: var(--muted); line-height: 1.45; margin: 0 0 10px; }
+.bom-sec { margin-bottom: 8px; }
+.bom-sec > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.bom-sec .count { color: var(--muted); font-weight: 400; }
+.bom table { width: 100%; border-collapse: collapse; }
+.bom th { text-align: left; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); padding: 3px 4px; }
+.bom td { vertical-align: top; padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.bom td.num { white-space: nowrap; text-align: right; color: var(--muted); }
+.bom tr.linked td:first-child { border-left: 2px solid #b8892f; padding-left: 6px; cursor: pointer; }
+.bom tr.linked:hover td { background: rgba(184,137,47,0.08); }
+.bom tr.selected td { background: rgba(184,137,47,0.18); }
+.bom-more > summary { color: var(--muted); cursor: pointer; font-size: 11px; margin-top: 2px; }
+.bom-more div { margin: 3px 0; color: var(--text); }
+.bom .k { color: var(--muted); margin-right: 4px; }
+.bom code { font-size: 11px; }
+.bom .chip { display: inline-block; padding: 0 5px; border: 1px solid var(--line); border-radius: 8px; color: var(--text);
+  text-decoration: none; margin: 1px; }
+.bom-src { color: var(--muted); margin-top: 10px; }
+.bom-head button { margin-top: 6px; width: 100%; }

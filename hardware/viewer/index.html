@@ -31,6 +31,8 @@
               title="Explore the finished design (E)">Explore</button>
       <button id="modeAssemble" data-mode="assemble" role="tab"
               title="Step-by-step animated assembly guide (A)">Assemble</button>
+      <button id="modeParts" data-mode="parts" role="tab"
+              title="Bill of materials: what to buy, quantities, sources and prices (P)">Parts</button>
     </nav>
 
     <div id="explorePanel" class="panel">
@@ -67,6 +69,14 @@
       </div>
       <ul id="groups"></ul>
     </section>
+    </div>
+
+    <div id="partsPanel" class="panel" hidden>
+      <section class="bom-head">
+        <input id="bomFilter" type="search" placeholder="Filter: part, supplier, part number…">
+        <button id="bomShowAll" class="small" hidden>Show the whole instrument</button>
+      </section>
+      <section id="bom" class="bom"></section>
     </div>
 
     <div id="assemblePanel" class="panel" hidden>
