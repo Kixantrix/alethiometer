@@ -106,7 +106,7 @@ R_KNOB = L.R_KNOB
 # 5 mm bore. (Misumi's brass family has no 26T and offers a 4 mm bore only up to 23T.)
 KNOB_FACE, KNOB_BORE = 5.0, 5.0
 KNOB_GEAR_SPEC = ("Misumi GEAHB0.8-25-5-A-5: spur gear, module 0.8, 20° PA, free-cutting brass, shape A "
-                  "(no hub), 25 teeth, face width 5 mm, round bore 5 mm H7; Loctite 638 on its sleeve")
+                  "(no hub), 25 teeth, face width 5 mm, round bore 5 mm H7, straight onto the Ø5 knob shaft (m6: a slide or light press) with Loctite 638")
 X27_SHAFT = L.X27_SHAFT                    # 19.95, 0
 X27_BODY_D, X27_BODY_H, X27_SHAFT_OFFSET = L.X27_BODY_D, 9.6, L.X27_SHAFT_OFFSET
 X27_CENTER = L.X27_CENTER
@@ -123,75 +123,84 @@ BUSH_FIT = 0.10                           # plate holes over the bushing ODs (Lo
 # Every shaft, tube, bushing and spacer is a catalogue part that arrives at its final length; nothing
 # is cut or turned. Shafts run in KWM brass clock bushings glued into the plates; the nested arbors
 # are a stainless dowel pin, a precision stainless tube and KWM bushings glued end to end on a
-# mandrel, each running on the next with 0.1 mm diametral play. Gear heights come from DIN 988 shim
-# washers (precise thicknesses) and flush ends; the few positions set on a pin are set with the
-# laser-cut shaft jig and a catalogue gauge tube.
+# mandrel, each running on the next with 0.1 mm diametral play.
+# KWM heights vary by maker (Timesavers' American-made ones measure 0.1-0.3 mm under the chart), so
+# no bushing height or stacked-bushing length sets anything critical: gear levels come from DIN 988
+# shim washers, hand heights from the laser-cut hand feeler, and pin positions from the shaft jig.
 @dataclass(frozen=True)
 class Bushing:
-    L: str          # KWM number (clockworks.com, packs of 20)
+    L: str          # KWM number (Timesavers American-made KWM, packs of 20)
     bore: float
-    height: float
+    height: float   # as measured by Timesavers (CAD uses this)
     od: float
+    nominal: float  # KWM chart height
+    item: int       # Timesavers item number
+    price: float    # per 20-pack, Dec 2026
 
 
 def kwm(n: str) -> Bushing:
-    bore, h, od = {"L90": (2.1, 2.0, 3.5), "L28": (3.2, 1.5, 3.5), "L30": (4.2, 1.5, 5.9),
-                   "L133": (6.0, 3.0, 8.7), "L115": (2.6, 3.0, 3.5), "L48": (2.6, 2.0, 3.5),
-                   "L121": (3.6, 3.0, 5.9)}[n]
-    return Bushing(n, bore, h, od)
+    bore, h, od, nom, price = {"L90": (2.1, 1.9, 3.5, 2.0, 8.50), "L28": (3.2, 1.4, 5.9, 1.5, 8.50),
+                               "L129": (5.2, 3.0, 8.7, 3.0, 9.75), "L133": (6.0, 3.0, 8.7, 3.0, 9.75),
+                               "L115": (2.6, 2.7, 3.5, 3.0, 8.50), "L121": (3.6, 2.7, 5.9, 3.0, 8.50)}[n]
+    return Bushing(n, bore, h, od, nom, 30600 + int(n[1:]), price)
 
 
-KWM_SPEC = "KWM brass clock bushing {L} (bore {bore:g}, height {height:g}, OD {od:g} mm; clockworks.com, pack of 20)"
-# Plate bushings, oil sink up. P1's are glued bottom face down on glass (flush with P1's underside);
-# the 2.0 mm centre one stands 0.4 mm proud of P1 and gear I runs on it. P2's are glued top face down
-# (flush with the dial side). The cannon is P2's centre bushing.
-BUSH_CENTRE, BUSH_SENSOR, BUSH_KNOB, CANNON = kwm("L90"), kwm("L28"), kwm("L30"), kwm("L133")
+KWM_TOL = 0.1                              # design for every bushing height ±0.1 mm
+KWM_SPEC = ("KWM brass clock bushing {L} (bore {bore:g}, OD {od:g}, height {height:g} measured / {nominal:g} chart; "
+            "Timesavers American-made KWM 20-pack, item {item}; heights vary by maker: measure on arrival)")
+# Plate bushings, oil sink up. Each is glued flush with the plate face its shaft's collar bears on:
+# P1's flush with P1's top (gear side), P2's flush with P2's underside (the knob shafts' upper
+# collars stop against it). The tall ones stand out on the side away from the gears. The cannon
+# (P2's centre bushing) is set from its bottom end on a 0.2 mm shim so it ends flush with the dial.
+# The knob bushing's OD 8.7 would break P1's edge, so in P1 it is glued to the underside over a
+# clearance hole, centred by a Ø5.2 drill blank.
+BUSH_CENTRE, BUSH_SENSOR, BUSH_KNOB, CANNON = kwm("L90"), kwm("L28"), kwm("L129"), kwm("L133")
 # Arbors, innermost first. II-III-needle run on the next arbor in with 0.1 mm play.
 ARBOR_I = dict(d=2.0, length=22.0, spec="McMaster 93600A163: 316 stainless dowel pin, ISO 2338 m6, Ø2 × 22 mm (pack of 5)")
 ARBOR_II = dict(od=2.5, bore=2.1, length=10.0,
                 spec="Misumi SPLN2.5-10: 304 stainless precision thin-walled pipe, OD 2.5 / ID 2.1 ±0.02, 10 mm")
-ARBOR_III_STACK = (kwm("L115"), kwm("L115"), kwm("L48"))    # 8.0 mm, glued end to end on a Ø2.5 mandrel
-NEEDLE_STACK = (kwm("L121"), kwm("L121"))                    # 6.0 mm, glued end to end on a Ø3.5 mandrel
+ARBOR_III_STACK = (kwm("L115"),) * 3      # 8.1 mm measured, glued end to end on a Ø2.5 mandrel
+NEEDLE_STACK = (kwm("L121"),) * 2         # 5.4 mm measured, glued end to end on a Ø3.5 mandrel
 ARBOR_III = dict(od=ARBOR_III_STACK[0].od, bore=ARBOR_III_STACK[0].bore, length=sum(b.height for b in ARBOR_III_STACK))
 NEEDLE_ARBOR = dict(od=NEEDLE_STACK[0].od, bore=NEEDLE_STACK[0].bore, length=sum(b.height for b in NEEDLE_STACK))
 SENSOR_PIN = dict(d=3.0, length=14.0, spec="McMaster 93600A364: 316 stainless dowel pin, ISO 2338 m6, Ø3 × 14 mm (pack of 25)")
-KNOB_PIN = dict(d=4.0, length=12.0, spec="McMaster 93600A434: 316 stainless dowel pin, ISO 2338 m6, Ø4 × 12 mm (pack of 10)")
+KNOB_PIN = dict(d=5.0, length=16.0, spec="Accu HDP-5-16-A4: 316 stainless dowel pin, DIN 7 m6, Ø5 × 16 mm "
+                                          "(or the McMaster 93600A Ø5 × 16 equivalent)")
 # DIN 988 shim washers (Accu HSHN-<ID>-<OD>-<T>-A2): (ID, OD) and the thicknesses stacked, bottom up
 SHIM_ID_TOL = 0.05                        # DIN 988 bores are D12 (+0.02/+0.12): modelled mid-way
-SHIM_3, SHIM_4 = (3.0, 6.0), (4.0, 8.0)
+SHIM_3, SHIM_4, SHIM_5 = (3.0, 6.0), (4.0, 8.0), (5.0, 10.0)
 
 
 def shim_code(size, t) -> str:
     return f"Accu HSHN-{size[0]:g}-{size[1]:g}-{t:g}-A2"
 
 
-# Loose thrust spacers between the coaxial gears: each arbor rests on the gear below it, so the gears
-# stay at their levels (and the hands never touch) whichever way up the instrument is.
-SPACERS = {"I": (SHIM_3, (0.5, 0.3)),     # gear I -> gear II (on arbor I)
+# Loose thrust spacers: gear I runs on spacer 0 on the centre bushing; each other arbor rests on a
+# spacer on the gear below, so the gears stay at their levels whichever way up the instrument is.
+SPACERS = {"0": (SHIM_3, (0.2, 0.2)),     # P1 / centre bushing -> gear I (on arbor I)
+           "I": (SHIM_3, (0.5, 0.3)),     # gear I -> gear II (on arbor I)
            "II": (SHIM_3, (0.3,)),        # gear II -> gear III (on arbor II)
-           "III": (SHIM_4, (0.3,))}       # gear III -> needle gear (on arbor III)
-# Glued collars on the sensor and knob shafts: they rest on P1's top face round the bushing
+           "III": (SHIM_4, (0.5, 0.2))}   # gear III -> needle gear (on arbor III)
+# Glued collars on the sensor and knob shafts: they rest on P1's top face and bushing
 SENSOR_COLLARS = {"I": (0.2, 0.2), "II": (1.0, 1.0, 0.2), "III": (1.0, 1.0, 1.0, 0.5)}
 KNOB_COLLAR = (0.2, 0.2)
-# Gear levels (bottom faces): gear I on the centre bushing, each arbor on a spacer on the gear below
-L0 = Z_P1 + BUSH_CENTRE.height
-LEVELS = [L0]
+KNOB_TOP_COLLAR = (1.0, 1.0, 0.3)         # on the thumbwheel: the knob shaft's upward stop under P2
+# Gear levels (bottom faces)
+LEVELS = [Z_P1_TOP + sum(SPACERS["0"][1])]
 for _k in ("I", "II", "III"):
     LEVELS.append(LEVELS[-1] + T040 + sum(SPACERS[_k][1]))
+L0 = LEVELS[0]
 KNOB_Z = Z_P1_TOP + sum(KNOB_COLLAR)       # thumbwheel bottom
 assert abs(KNOB_Z - L0) < 1e-3
-
-# Thumbwheel sleeve: steps the Ø4 knob shaft up to the thumbwheel's 5 mm bore and is the shaft's upward
-# end stop against P2's bushing (it replaces the old seat and sleeve).
-KNOB_SLEEVE = dict(od=4.9, bore=4.1, length=7.4,
-                   spec="Misumi DWSSS precision straight spacer, 304 stainless, OD 5 (0/-0.2) × ID 4 (+0.1/+0.3) "
-                        "× L 7.4 ±0.05 (configure D5, V4, L7.4)")
 # Sensor magnet: diametric ring on the shaft's bottom end, flush with it
 SENSOR_MAGNET = dict(od=6.0, bore=3.0, h=3.0,
-                     spec="BuyNeoMagnets R-06-03-03-DN: Ø6 × Ø3 hole × 3 mm N38 ring, diametrically magnetised (pack of 10)")
+                     spec="BuyNeoMagnets R-06-03-03-DN: Ø6 × Ø3 hole × 3 mm N38 ring, diametrically magnetised "
+                          "(pack of 10, $15.59)")
 SENSOR_ENDSHAKE = 0.2                      # magnet top below P1: set by the 0.2 shim under the jig
 AS5600_CHIP_TOP = Z_CARRIER_TOP + L.MODULE_LIFT + 3.1
-KNOB_ENDSHAKE = 0.3                        # knob sleeve top to P2's bushing
+KNOB_ENDSHAKE = Z_P2 - KNOB_Z - KNOB_FACE - sum(KNOB_TOP_COLLAR)   # top collar to P2's underside
+P1_KNOB_HOLE = KNOB_PIN["d"] + 0.4         # clearance for the Ø5 knob shaft through P1
+P1_KNOB_PAD = BUSH_KNOB.od / 2 + 1.25      # solid plate round it (the bushing's glue face, the collar)
 # Shaft jig: one laser-cut plate (P1's thickness) that sets every pin-to-collar distance
 JIG_T = T063
 ARBOR_I_GAUGE = dict(length=11.0, spec="Misumi SPLN2.5-11 (same pipe as arbor II, 11 mm): arbor-I height gauge "
@@ -551,6 +560,7 @@ def p1_plate() -> Part:
     p = Profile(outline)
     bearings = [(0.0, 0.0)] + [sensor_xy(t) for t in TRAINS] + [knob_xy(t) for t in TRAINS]
     keep = [circle(x, y, 4.6) for x, y in bearings] + [circle(x, y, 4.4) for x, y in POSTS]
+    keep += [circle(*knob_xy(t), P1_KNOB_PAD) for t in TRAINS]      # the knob bushing is glued under here
     keep.append(circle(*X27_CENTER, X27_BODY_D / 2 + X27_HOLE_CLEAR + X27_RING_W))
     keep.append(circle(*SPEAKER["c"], SPEAKER["d"] / 2 + 1.0))            # speaker seat
     ribs = []
@@ -571,7 +581,7 @@ def p1_plate() -> Part:
     p.hole(0, 0, BUSH_CENTRE.od + BUSH_FIT)            # KWM bushings: arbor I, sensor and knob shafts
     for tr in TRAINS:
         p.hole(*sensor_xy(tr), BUSH_SENSOR.od + BUSH_FIT)
-        p.hole(*knob_xy(tr), BUSH_KNOB.od + BUSH_FIT)
+        p.hole(*knob_xy(tr), P1_KNOB_HOLE)             # clearance: the L129 is glued under P1
     for x, y in POSTS:
         p.hole(x, y, POST_HOLE_PLATE)
     p.cut(circle(*X27_CENTER, X27_BODY_D / 2 + X27_HOLE_CLEAR))   # the carrier's sockets locate the X27
@@ -589,7 +599,7 @@ def p2_plate() -> Part:
     outline = outline.difference(rect(HINGE_X, 0, 2 * hinge_clearance, hinge_span() + 1.0))
     p = Profile(outline)
     # hidden outer zone (under the top face) is opened up for weight and as the sound path
-    keep = [circle(x, y, 4.6) for x, y in POSTS] + [circle(*knob_xy(t), 4.6) for t in TRAINS]
+    keep = [circle(x, y, 4.6) for x, y in POSTS] + [circle(*knob_xy(t), P1_KNOB_PAD) for t in TRAINS]
     keep.append(circle(*MIC["c"], MIC["d"] / 2 + 1.5))
     ribs = [(polar(DIAL_R_OUT + 1, a), polar(80, a)) for a in (0, 22.5, 45, 67.5, 112.5, 135, 157.5,
                                                                202.5, 225, 247.5, 292.5, 315, 337.5)]
@@ -601,7 +611,7 @@ def p2_plate() -> Part:
     for a in (90, 180, 270):          # spokes to the sensor-shaft bosses; X27 side left open
         keep.append(slot(0, 0, *polar(SKELETON_R + 1, a), 3.4))
     for tr in TRAINS:
-        keep.append(circle(*sensor_xy(tr), 3.8))
+        keep.append(circle(*sensor_xy(tr), BUSH_SENSOR.od / 2 + 1.2))
     # decorative inner ring that the spokes cross
     keep.append(annulus(15.0, 16.6))
     p.cut(window.difference(unary_union(keep)))
@@ -759,19 +769,30 @@ def needle_shape(hub_r) -> Polygon:
     return blade.union(circle(0, 0, hub_r)).union(tail).union(weight)
 
 
-# Each hand sits flush with the top of its own arbor (gear flush with the bottom), so the arbor
-# lengths and spacers set the hand heights. Hand I and the cap sit at arbor I's top end, which the
-# shaft jig and gauge tube put ARBOR_I_GAUGE above gear I (§3).
+# Hand heights don't depend on the arbors' lengths: each hand is pressed down onto the laser-cut hand
+# feeler (one hand's thickness of spring steel) lying on the dial plate or on the hand below, so the
+# needle sits one feeler above P2 and each hand one feeler above the next. The arbors only have to end
+# within their hand's hub: ARBOR_PROUD (arbor top - hand top) stays inside HAND_WINDOW for every
+# bushing ±KWM_TOL. Hand I and the cap sit on arbor I's top end, which the shaft jig and gauge tube
+# put a set distance above gear I (§2.3).
+HAND_FEELER_T = T_HAND
+Z_NEEDLE_HAND = Z_P2_TOP + HAND_FEELER_T
+Z_HANDS = {"III": Z_NEEDLE_HAND + T032 + HAND_FEELER_T}
+Z_HANDS["II"] = Z_HANDS["III"] + T_HAND + HAND_FEELER_T
+Z_HANDS["I"] = Z_HANDS["II"] + T_HAND + HAND_FEELER_T
+Z_CAP = Z_HANDS["I"] + T_HAND
 ARBOR_TOPS = {"II": LEVELS[1] + ARBOR_II["length"], "III": LEVELS[2] + ARBOR_III["length"],
               "needle": LEVELS[3] + NEEDLE_ARBOR["length"]}
 ARBOR_I_TOP = LEVELS[0] + T040 + JIG_T + ARBOR_I_GAUGE["length"]
-Z_NEEDLE_HAND = ARBOR_TOPS["needle"] - T032
-Z_HANDS = {"III": ARBOR_TOPS["III"] - T_HAND, "II": ARBOR_TOPS["II"] - T_HAND}
-Z_CAP = ARBOR_I_TOP - T040
-Z_HANDS["I"] = Z_CAP - T_HAND
-HAND_GAPS = {"needle-III": Z_HANDS["III"] - ARBOR_TOPS["needle"], "III-II": Z_HANDS["II"] - ARBOR_TOPS["III"],
-             "II-I": Z_HANDS["I"] - ARBOR_TOPS["II"]}
-CANNON_Z = Z_P2_TOP - CANNON.height       # flush with P2's dial face, standing 1.4 mm below P2
+HAND_TOPS = {"needle": Z_NEEDLE_HAND + T032, "III": Z_HANDS["III"] + T_HAND, "II": Z_HANDS["II"] + T_HAND,
+             "I": Z_CAP + T040}
+ARBOR_PROUD = {k: ARBOR_TOPS[k] - HAND_TOPS[k] for k in ("needle", "III", "II")}
+ARBOR_PROUD["I"] = ARBOR_I_TOP - HAND_TOPS["I"]
+HAND_GAPS = {"needle-III": Z_HANDS["III"] - HAND_TOPS["needle"], "III-II": Z_HANDS["II"] - HAND_TOPS["III"],
+             "II-I": Z_HANDS["I"] - HAND_TOPS["II"]}
+HAND_ENGAGE = 0.10                         # an arbor must reach this far into its hand
+CANNON_SHIM = 0.2                          # the cannon is glued standing on this shim on the glass
+CANNON_Z = Z_P2 - JIG_T + CANNON_SHIM      # P2 on the shaft jig: cannon bottom; top ends flush with the dial
 DEMO_SYMBOLS = {"I": 1, "II": 10, "III": 23, "needle": 29}   # Sun, Moon, Elephant, Owl
 
 
@@ -827,7 +848,7 @@ def shim_solid(size, ts) -> cq.Shape:
 
 
 def arbors() -> list[Part]:
-    """The movement's bought parts: arbors, shafts, bushings, spacers, collars, sleeves and magnets.
+    """The movement's bought parts: arbors, shafts, bushings, spacers, collars and magnets.
     Every one is a catalogue part at its final length."""
     parts = []
     a1, a2 = ARBOR_I, ARBOR_II
@@ -835,34 +856,39 @@ def arbors() -> list[Part]:
                         f"{a1['spec']}. Gear I glued {JIG_T + ARBOR_I_GAUGE['length']:g} mm below its top end "
                         "(shaft jig + gauge tube); the bottom end hangs free in the bay", STEEL, density="steel"))
     parts.append(bought("arbor_II", cylinder(a2["od"], a2["length"], hole=a2["bore"]), [loc(z=LEVELS[1])],
-                        f"{a2['spec']}. Gear II flush with the bottom end, hand II flush with the top", STEEL,
-                        density="steel"))
+                        f"{a2['spec']}. Gear II flush with the bottom end; hand II set on the hand feeler, the "
+                        "tube ending within its hub", STEEL, density="steel"))
     for name, arbor, stack, level, mandrel in (("arbor_III", ARBOR_III, ARBOR_III_STACK, 2, "the Ø2.5 gauge tube"),
                                                ("arbor_needle", NEEDLE_ARBOR, NEEDLE_STACK, 3, "a Ø3.5 drill blank")):
         parts.append(bought(name, cylinder(arbor["od"], arbor["length"], hole=arbor["bore"]), [loc(z=LEVELS[level])],
                             f"{len(stack)} KWM brass bushings glued end to end on {mandrel} (Loctite 638): "
-                            f"{stack_spec(stack)} = {arbor['length']:g} mm, OD {arbor['od']:g}, bore {arbor['bore']:g}. "
-                            "Gear flush with the bottom end, hand flush with the top"))
+                            f"{stack_spec(stack)} = {arbor['length']:g} mm measured, OD {arbor['od']:g}, bore "
+                            f"{arbor['bore']:g}. Gear flush with the bottom end; the hand is set on the hand feeler and "
+                            "the stack only has to end within its hub"))
     c = CANNON
     parts.append(bought("cannon", cylinder(c.od, c.height, hole=c.bore), [loc(z=CANNON_Z)],
-                        KWM_SPEC.format(**c.__dict__) + ": P2's centre bushing, flush with the dial face (glued "
-                        "with the others), standing 1.4 mm below P2; the needle arbor runs in it"))
-    # plate bushings: P1's flush with its underside, P2's flush with its dial face
-    z1, z2 = Z_P1, Z_P2_TOP
+                        KWM_SPEC.format(**c.__dict__) + ": P2's centre bushing; glued with P2 lying on the shaft "
+                        f"jig and the cannon standing on a {CANNON_SHIM:g} mm shim, so it ends flush with the dial "
+                        "face and stands 1.4 mm below P2; the needle arbor runs in it"))
+    # plate bushings, each flush with the face its collar bears on
     for b, pts in ((BUSH_CENTRE, [(0.0, 0.0)]), (BUSH_SENSOR, [sensor_xy(t) for t in TRAINS]),
                    (BUSH_KNOB, [knob_xy(t) for t in TRAINS])):
         places = []
         for x, y in pts:
-            places.append(loc(x, y, z1))
+            places.append(loc(x, y, (Z_P1 if b is BUSH_KNOB else Z_P1_TOP) - b.height))
             if b is not BUSH_CENTRE:
-                places.append(loc(x, y, z2 - b.height))
+                places.append(loc(x, y, Z_P2))
+        where = {"L90": "flush with P1's top face (gear I's spacer runs on it), standing out below",
+                 "L28": "flush with P1's top face and P2's underside",
+                 "L129": "glued under P1 over a clearance hole (centred by a Ø5.2 drill blank), and flush with "
+                         "P2's underside standing out above it"}[b.L]
         parts.append(bought(f"bushing_{b.L}", cylinder(b.od, b.height, hole=b.bore), places,
-                            KWM_SPEC.format(**b.__dict__) + ": plate bushing, oil sink up; glued with Loctite 638, "
-                            "the plate face down on glass"))
-    for k, (size, ts) in SPACERS.items():
-        parts.append(bought(f"spacer_{k}", shim_solid(size, ts), [loc(z=LEVELS["I II III".split().index(k)] + T040)],
-                            shim_spec(size, ts, f"loose thrust spacer on gear {k}: the next arbor rests on it"),
-                            STEEL, density="steel"))
+                            KWM_SPEC.format(**b.__dict__) + f": plate bushing, oil sink up, Loctite 638; {where}"))
+    for i, (k, (size, ts)) in enumerate(SPACERS.items()):
+        z = Z_P1_TOP if k == "0" else LEVELS[i - 1] + T040
+        use = "under gear I, on the centre bushing" if k == "0" else f"on gear {k}: the next arbor rests on it"
+        parts.append(bought(f"spacer_{k}", shim_solid(size, ts), [loc(z=z)],
+                            shim_spec(size, ts, f"loose thrust spacer {use}"), STEEL, density="steel"))
     sp, mg = SENSOR_PIN, SENSOR_MAGNET
     z_pin = Z_P1 - SENSOR_ENDSHAKE - mg["h"]
     for tr in TRAINS:
@@ -876,19 +902,20 @@ def arbors() -> list[Part]:
                             density="steel"))
         parts.append(bought(f"magnet_{n}", cylinder(mg["od"], mg["h"], hole=mg["bore"] + 0.02), [loc(sx, sy, z_pin)],
                             f"{mg['spec']}; epoxied flush with the sensor shaft's bottom end", STEEL, density="steel"))
-    kp, ks = KNOB_PIN, KNOB_SLEEVE
+    kp = KNOB_PIN
     knobs = [knob_xy(t) for t in TRAINS]
-    parts.append(bought("shaft_knob", cylinder(kp["d"], kp["length"]), [loc(x, y, Z_P1_TOP - JIG_T) for x, y in knobs],
-                        f"{kp['spec']}. Collar glued {JIG_T:g} mm above the bottom end (shaft jig)", STEEL,
+    parts.append(bought("shaft_knob", cylinder(kp["d"], kp["length"]),
+                        [loc(x, y, Z_P1 - BUSH_KNOB.height) for x, y in knobs],
+                        f"{kp['spec']}. Bottom end flush with P1's knob bushing: the collar is glued on the shaft jig "
+                        "standing on a spare L129. The thumbwheel's 5 mm bore sits directly on it", STEEL,
                         density="steel"))
-    parts.append(bought("collar_knob", shim_solid(SHIM_4, KNOB_COLLAR), [loc(x, y, Z_P1_TOP) for x, y in knobs],
-                        shim_spec(SHIM_4, KNOB_COLLAR, "glued collar: rests on P1, the sleeve and thumbwheel on top"),
+    parts.append(bought("collar_knob", shim_solid(SHIM_5, KNOB_COLLAR), [loc(x, y, Z_P1_TOP) for x, y in knobs],
+                        shim_spec(SHIM_5, KNOB_COLLAR, "glued collar: rests on P1, the thumbwheel on top"),
                         STEEL, density="steel"))
-    parts.append(bought("sleeve_knob", cylinder(ks["od"], ks["length"], hole=ks["bore"]),
-                        [loc(x, y, KNOB_Z) for x, y in knobs],
-                        f"{ks['spec']}: thumbwheel glued flush with its bottom end, glued on the knob shaft over "
-                        f"the collar; its top end is the shaft's end stop, {KNOB_ENDSHAKE:g} mm under P2's bushing",
-                        STEEL, density="steel"))
+    parts.append(bought("collar_knob_top", shim_solid(SHIM_5, KNOB_TOP_COLLAR),
+                        [loc(x, y, KNOB_Z + KNOB_FACE) for x, y in knobs],
+                        shim_spec(SHIM_5, KNOB_TOP_COLLAR, f"glued on top of the thumbwheel: the shaft's upward stop, "
+                                  f"{KNOB_ENDSHAKE:.1f} mm under P2's bushing"), STEEL, density="steel"))
     return parts
 
 
@@ -925,12 +952,13 @@ def hardware() -> list[Part]:
     spacer = cylinder(4.0, CARRIER_SPACER, x0, y0, Z_FLOOR_TOP, hole=2.2)
     parts.append(Part("spacer_carrier", "bought", "M2 nylon spacer 2.5 mm", spacer,
                       [loc(x - x0, y - y0) for x, y in L.BAY_POSTS], IVORY, "hardware",
-                      spec="Ettinger 005.81.025: M2 nylon round spacer, 2.5 mm long, Ø4.0 OD, Ø2.2 bore (insulates the PCB from the case)"))
+                      spec="M2 nylon round spacer, 2.5 mm long, ≤ Ø5 OD (e.g. Ettinger 005.81.025, Ø4.0 × Ø2.2; no US-stocked 2.5 mm part confirmed): insulates the PCB from the case"))
     for name, length, posts, solid in (
         ("screw_floor", FLOOR_SCREW_LEN, L.BAY_POSTS, countersunk_screw(FLOOR_SCREW_LEN)),
         ("screw_top", TOP_SCREW_LEN, POSTS, countersunk_screw(TOP_SCREW_LEN).moved(flipped(Z_TOP))),
     ):
-        spec = f"M2×{length:g} brass slotted countersunk screw, DIN 963, 90° (length includes head)"
+        spec = (f"M2×{length:g} brass slotted countersunk screw, DIN 963, 90° (length includes head); brass from the "
+                f"UK (Model Fixings, Westfield), or A2 stainless DIN 963 from US stock (silver heads)")
         parts.append(Part(name, "bought", spec, solid, [loc(x, y) for x, y in posts],
                           BRASS_DARK, "hardware", spec=spec))
     return parts
@@ -1111,7 +1139,7 @@ def electronics() -> list[Part]:
         sp = c_ if sp is None else sp.fuse(c_)
     E.append(Part("spacer_usb", "bought", "M2 nylon spacer 5 mm", placed(sp, L.USBC_PLACE, Z_CARRIER_TOP),
                   [loc()], IVORY, "electronics",
-                  spec="Ettinger 005.81.050: M2 nylon round spacer, 5 mm long, Ø4.0 OD ×2 (USB breakout)"))
+                  spec="nylon round spacer, 5 mm long, ≤ Ø5 OD ×2 (USB breakout): RAF M0504-25-N (Mouser 761-M0504-25-N) or Ettinger 005.81.050"))
     # M2×10 cheese-head screws from the top through board, spacer and carrier; nuts underneath
     top = USB_BOARD_Z + 1.6
     hx0, hy0 = _place_pt(u["holes"][0], L.USBC_PLACE)
@@ -1316,27 +1344,67 @@ def hinge_gauge() -> Part:
                 "(Ø2.4 case leaf, Ø1.8 lid leaf)")
 
 
-HAND_TOOL_HOLES = [                       # (hole, clears, bears on): used in this order
-    (4.30, ARBOR_III["od"], NEEDLE_ARBOR["od"]),   # needle: over arbor III, onto the needle arbor's end
-    (2.90, ARBOR_II["od"], ARBOR_III["od"]),       # hand III: over arbor II, onto arbor III's end
-    (2.25, ARBOR_I["d"], ARBOR_II["od"]),          # hand II: over arbor I, onto arbor II's 0.2 mm wall
+HAND_HUB_D = {"needle": NEEDLE_ARBOR["od"] + 3.0, "III": max(ARBOR_III["od"] + 3.0, 6.5),
+              "II": max(ARBOR_II["od"] + 3.0, 6.5), "I": max(ARBOR_I["d"] + 3.0, 6.5)}
+HAND_TOOL_HOLES = [                       # (hole, the hand's own arbor it clears, hub it presses): in order
+    (6.50, NEEDLE_ARBOR["od"], HAND_HUB_D["needle"]),
+    (4.10, ARBOR_III["od"], HAND_HUB_D["III"]),
+    (3.00, ARBOR_II["od"], HAND_HUB_D["II"]),
+    (2.60, ARBOR_I["d"], HAND_HUB_D["I"]),          # hand I and the cap together
 ]
+# Hand feeler: a 30 mm square of the hands' own spring steel with an open slot on each side, one per
+# hand, ending 6 mm from the centre. It lies on the dial plate (needle) or on the hub of the hand below
+# and straddles the arbors there; the hand is pressed down onto it and the feeler slid out sideways.
+FEELER_SLOTS = [  # (which hand, slot width, direction the slot opens): each slot clears the arbors that
+    # may stand a little proud at its level (the hand's own and the one below)
+    ("needle", NEEDLE_ARBOR["od"] + 0.5, -90.0), ("III", NEEDLE_ARBOR["od"] + 0.5, 0.0),
+    ("II", ARBOR_III["od"] + 0.5, 90.0), ("I", ARBOR_II["od"] + 0.5, 180.0)]
+FEELER_SIZE, FEELER_SLOT_END = 30.0, 6.0
 
 
 def hand_setting_tool() -> Part:
-    """Flat paddle: press each hand down until the paddle bottoms on its own arbor's top end, so the
-    hand ends flush with it. Dots count the order of use; the plain end presses the cap flush."""
+    """Flat paddle: press each hand down onto the hand feeler. Each hole clears the hand's own arbor
+    (which may end a little proud of the hand) and bears on its hub; dots count the order of use."""
     t = T063
     prof = Profile(rect(0, 0, 70.0, 16.0))
     for i, (d, _, _) in enumerate(HAND_TOOL_HOLES):
-        x = -24.0 + 14.0 * i
+        x = -27.0 + 14.0 * i
         prof.hole(x, -1.0, d)
         for j in range(i + 1):
             prof.hole(x - 1.6 * i + 3.2 * j, 5.2, 1.0)
     return Part("hand_setting_tool", "scs", ALU063, profile_solid(prof, t),
                 [loc(0, -120, 0)], ALUMINIUM, "tools", prof, [],
-                f"{ALU063}: holes (1, 2, 3 dots) set the needle, hand III and hand II flush with their "
-                "arbors; the plain end presses the cap flush with arbor I")
+                f"{ALU063}: holes (1-4 dots) press the needle, hands III and II, and hand I with the cap, "
+                "down onto the hand feeler")
+
+
+def hand_feeler() -> Part:
+    """Spring-steel feeler: sets every hand one hand-thickness above the dial plate or the hand below,
+    whatever the arbors' lengths. Installed placement: needle slot round the arbors, on the dial."""
+    h = FEELER_SIZE / 2
+    poly = rect(0, 0, FEELER_SIZE, FEELER_SIZE)
+    for _, w, ang in FEELER_SLOTS:
+        end = polar(FEELER_SLOT_END, ang)
+        poly = poly.difference(slot(*end, *polar(h + 2.0, ang), w))
+    prof = Profile(poly)
+    for k, (_, _, ang) in enumerate(FEELER_SLOTS):          # 1-4 dots beside each slot: the order of use
+        for j in range(k + 1):
+            prof.hole(*polar(9.5 + 1.5 * j, ang + 25.0), 0.8)
+    ex, ey = polar(FEELER_SLOT_END, FEELER_SLOTS[0][2])
+    return Part("hand_feeler", "scs", HAND_MATERIAL, profile_solid(prof, HAND_FEELER_T),
+                [loc(-ex, -ey, Z_P2_TOP)], BLUED, "tools", prof, [],
+                f"{HAND_MATERIAL}: one hand's thickness; four slots (needle, III, II, I clockwise from the "
+                "bottom) straddle the arbors while each hand is pressed down onto it (ASSEMBLY.md §7.2)",
+                density="steel")
+
+
+def feeler_offset(hand: str) -> tuple[float, float, float]:
+    """Translation from the feeler's installed place to where it lies when setting `hand`."""
+    k = [s[0] for s in FEELER_SLOTS].index(hand)
+    ex0, ey0 = polar(FEELER_SLOT_END, FEELER_SLOTS[0][2])
+    ex, ey = polar(FEELER_SLOT_END, FEELER_SLOTS[k][2])
+    below = {"needle": Z_P2_TOP, "III": HAND_TOPS["needle"], "II": HAND_TOPS["III"], "I": HAND_TOPS["II"]}[hand]
+    return (ex0 - ex, ey0 - ey, below - Z_P2_TOP)
 
 
 ALIGN_PIN_LEN = 25.0
@@ -1347,7 +1415,7 @@ def align_pins() -> list[Part]:
     pair while the 638 is wet, they line the pairs up. The collared shafts can't do that once P2 is on."""
     parts = []
     for name, d, pts in (("align_pin_3_2", BUSH_SENSOR.bore, [sensor_xy(t) for t in TRAINS]),
-                         ("align_pin_4_2", BUSH_KNOB.bore, [knob_xy(t) for t in TRAINS])):
+                         ("align_pin_5_2", BUSH_KNOB.bore, [knob_xy(t) for t in TRAINS])):
         z0 = Z_P1 - 3.0
         parts.append(Part(name, "bought", f"Ø{d:g} drill blank", cylinder(d, ALIGN_PIN_LEN, z=z0),
                           [loc(x, y) for x, y in pts], STEEL, "tools", density="steel",
@@ -1357,24 +1425,29 @@ def align_pins() -> list[Part]:
 
 
 JIG_HOLES = {"arbor_I": ARBOR_I["d"] + 0.2, "sensor": SENSOR_PIN["d"] + 0.2, "knob": KNOB_PIN["d"] + 0.2,
-             "mandrel_2_5": ARBOR_II["od"] + 0.15, "mandrel_3_5": 3.5 + 0.15}
+             "mandrel_2_5": ARBOR_II["od"] + 0.15, "mandrel_3_5": 3.5 + 0.15, "cannon": 9.5}
+JIG_ARBOR_I = (10.0, 0.0)                  # arbor I's hole (the centre one passes the cannon)
 JIG_MANDRELS = {"mandrel_2_5": polar(13.0, 135.0), "mandrel_3_5": polar(13.0, 225.0)}
 
 
 def shaft_jig() -> Part:
     """One flat plate, P1's thickness, drilled like P1: it sets every distance between a pin's end and
-    the collar glued on it, and holds the mandrels upright.
+    the collar glued on it, holds the mandrels upright, and is the gluing base for P2's bushings.
 
-    - knob shafts: plate on glass, pins down through the Ø4.2 holes onto the glass: the collar sits
-      on the plate, so the shaft's bottom end is flush with P1's underside;
+    - knob shafts: the plate stands on three spare L129 bushings (one under each Ø5.2 hole), pins down
+      through plate and bushing onto the glass: the collar sits on the plate, so the shaft's bottom end
+      is flush with P1's knob bushing, whatever that bushing's height;
     - sensor shafts: each pin stands on glass in its magnet with a 0.2 mm shim on the magnet; the plate
       rests on the three shims, so the collar ends 1.6 + 0.2 mm above the magnet, as on P1;
-    - arbor I: pin top end down on glass through the Ø2.2 centre hole, the Ø2.5 gauge tube over it on
-      the plate, gear I down onto the tube;
-    - arbor III and the needle arbor: their mandrels stand in the Ø2.65 and Ø3.65 holes."""
+    - arbor I: pin top end down on glass through the Ø2.2 hole, the Ø2.5 gauge tube over it on the
+      plate, gear I down onto the tube;
+    - arbor III and the needle arbor: their mandrels stand in the Ø2.65 and Ø3.65 holes;
+    - P2: underside down on the plate, its bushings dropped in onto the plate, the cannon through the
+      Ø9.5 centre hole onto a 0.2 mm shim on the glass."""
     arms = unary_union([slot(0, 0, *knob_xy(t), 13.0) for t in TRAINS] + [circle(0, 0, 17.0)])
     prof = Profile(arms)
-    prof.hole(0, 0, JIG_HOLES["arbor_I"])
+    prof.hole(*JIG_ARBOR_I, JIG_HOLES["arbor_I"])
+    prof.hole(0, 0, JIG_HOLES["cannon"])
     for t in TRAINS:
         prof.hole(*sensor_xy(t), JIG_HOLES["sensor"])
         prof.hole(*knob_xy(t), JIG_HOLES["knob"])
@@ -1397,6 +1470,12 @@ def jig_gauges() -> list[Part]:
              [loc(x, y, Z_P1 - SENSOR_ENDSHAKE) for x, y in sx], STEEL, "tools", density="steel",
              spec=shim_spec(SHIM_3, (SENSOR_ENDSHAKE,), "under the shaft jig on each magnet: the sensor shaft's "
                                                          "endshake (3 kept as tools)")),
+        Part("jig_bushing", "bought", "spare L129", cylinder(BUSH_KNOB.od, BUSH_KNOB.height, hole=BUSH_KNOB.bore),
+             [loc(x, y, Z_P1 - BUSH_KNOB.height) for x, y in (knob_xy(t) for t in TRAINS)], BRASS, "tools",
+             spec="3 spare KWM L129 from the pack: feet under the shaft jig when gluing the knob-shaft collars"),
+        Part("cannon_shim", "bought", "cannon shim", shim_solid(SHIM_4, (CANNON_SHIM,)),
+             [loc(z=CANNON_Z - CANNON_SHIM)], STEEL, "tools", density="steel",
+             spec=shim_spec(SHIM_4, (CANNON_SHIM,), "under the cannon on the glass while P2's bushings are glued")),
         Part("mandrel_3_5", "bought", "Ø3.5 drill blank", cylinder(3.5, ALIGN_PIN_LEN, z=LEVELS[3] - 4.0),
              [loc()], STEEL, "tools", density="steel",
              spec=f"Ø3.5 mm HSS drill blank, {ALIGN_PIN_LEN:g} mm or longer: mandrel for the needle arbor's two bushings"),
@@ -1404,7 +1483,7 @@ def jig_gauges() -> list[Part]:
 
 
 def tooling() -> list[Part]:
-    return [hinge_gauge(), hand_setting_tool(), shaft_jig()] + align_pins() + jig_gauges()
+    return [hinge_gauge(), hand_setting_tool(), hand_feeler(), shaft_jig()] + align_pins() + jig_gauges()
 
 
 # ---------------------------------------------------------------------------
@@ -1419,6 +1498,7 @@ def all_parts() -> list[Part]:
 ALLOWED = [
     ("screw_floor", "standoff_bay"), ("screw_top", "standoff_hand"),
     ("standoff_gear", "standoff_bay"), ("standoff_hand", "standoff_gear"),
+    ("shaft_knob", "knob_"),                                        # thumbwheel's 5 mm bore on the Ø5 pin
     ("crown_stem", "crown_knob"), ("crown_stem", "crown_nut"), ("crown_nut", "case_lower_tray"),
     ("wire_battery", "battery"), ("wire_battery", "battery_plug"), ("battery_plug", "battery_socket"),
     ("wire_usb", "mcu_ProS3"),

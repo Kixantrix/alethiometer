@@ -98,7 +98,7 @@ class StackTests(unittest.TestCase):
         sensor_top = parts["shaft_sensor_I"].placed()[0].BoundingBox().zmax
         self.assertGreaterEqual(knob_top - D.Z_P2_TOP, 0.5)          # P2 finds the knob shafts first
         self.assertLess(sensor_top, D.Z_P2_TOP)
-        self.assertGreaterEqual(sensor_top - (D.Z_P2_TOP - D.BUSH_SENSOR.height), 1.0)   # in its P2 bushing
+        self.assertGreaterEqual(sensor_top - D.Z_P2, 1.0)                    # in its P2 bushing
 
     def test_alignment_pins_slide_through_both_bushings(self):
         pins = [p for p in D.tooling() if p.name.startswith("align_pin")]

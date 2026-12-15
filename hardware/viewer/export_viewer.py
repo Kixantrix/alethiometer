@@ -65,9 +65,10 @@ HIDDEN_GROUPS = {"tools"}    # laser-cut jigs: shown by the assembly guide, off 
 # Explore shows the jigs laid out beside the instrument (left of it, clear of the opening lid);
 # their placements are where they are used, which the assembly guide animates.
 EXPLORE_OFFSETS = {"hinge_gauge": (-190.0, 0.0, -24.9), "align_pin_3_2": (0.0, -150.0, -14.1),
-                   "align_pin_4_2": (0.0, -150.0, -14.1), "shaft_jig": (-190.0, -130.0, -17.1),
-                   "jig_shim": (-190.0, -130.0, -16.9), "gauge_tube": (-60.0, -150.0, -20.1),
-                   "mandrel_3_5": (-45.0, -150.0, -19.6)}
+                   "align_pin_5_2": (0.0, -150.0, -14.1), "shaft_jig": (-190.0, -130.0, -17.1),
+                   "jig_shim": (-190.0, -130.0, -16.9), "jig_bushing": (-190.0, -130.0, -14.1),
+                   "gauge_tube": (-60.0, -150.0, -20.1), "mandrel_3_5": (-45.0, -150.0, -19.6),
+                   "cannon_shim": (-75.0, -150.0, -25.1), "hand_feeler": (-100.0, -150.0, -28.3)}
 
 
 def view_group(p) -> str:

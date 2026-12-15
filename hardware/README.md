@@ -61,8 +61,8 @@ the interpretation aloud.
   arbor. The arbors
   are nested like the hour and minute pipes of a clock: a stainless dowel pin, a precision
   stainless tube and stacks of brass clock bushings, all catalogue parts at their final length.
-  Shim washers and flush ends set every height, so every gear and hand just pushes on until it
-  stops. The sensor gear turns
+  Shim washers set every gear's height and a laser-cut feeler every hand's, so every part just
+  pushes on until it stops. The sensor gear turns
   **1:1** with its hand and carries a magnet over an **AS5600** angle sensor. The firmware
   therefore always knows exactly where every hand points: no homing, no lost counts, and it
   works even if the knobs were turned while the instrument slept. The wheels protrude about
@@ -157,8 +157,9 @@ cutting is a quoted modification with a minimum charge).
 2. **Carrier PCB, assembled:** upload `pcb/fab/alethiometer_carrier_gerbers.zip` with
    `pcb/fab/assembly_bom.csv` and `pcb/fab/assembly_cpl.csv` to PCBWay (turnkey through-hole
    assembly); see [`pcb/README.md`](pcb/README.md#factory-assembly).
-3. **Movement parts:** dowel pins (McMaster), precision tube, sleeves and the thumbwheels (Misumi),
-   KWM brass bushings (clockworks.com), shim washers and the crown's thumb nut (Accu) and the ring
+3. **Movement parts:** dowel pins (McMaster, Accu), precision tube and the thumbwheels (Misumi),
+   KWM brass bushings (Timesavers), shim washers, knob shafts and the crown's thumb nut (Accu, ships
+   from the UK) and the ring
    magnets (BuyNeoMagnets): every one a catalogue part at its final length, listed with part
    numbers in [BOM.md §B](BOM.md#b-movement-parts-catalogue). Nothing is turned or cut.
 4. **Fasteners, electronics:** [BOM.md](BOM.md) §C–D.
@@ -219,10 +220,11 @@ python hardware/assembly/check_paths.py
   [ASSEMBLY.md §3](ASSEMBLY.md#3-sub-assemblies). Electrical soldering remains necessary.
 - **Catalogue movement parts.** Nothing is turned, but a few fits are unverified until the parts
   are in hand: the ring magnets' Ø3 hole on the Ø3 m6 pins (magnet holes are typically ±0.1 mm),
-  the Misumi sleeve's OD tolerance (0/−0.2) in the thumbwheel's 5 mm bore (centre it while the 638
-  cures), the 0.2 mm play of the Ø3 and Ø4 shafts in their KWM bushings (the nearest bores), and
-  the crown thumb nut's exact length. The hand setting tool's hand-II hole bears on a 0.2 mm tube
-  wall.
+  the thumbwheels' 5 mm H7 bore on the Ø5 m6 knob shafts (a slide or a light press), the 0.2 mm
+  play of the Ø3 and Ø5 shafts in their KWM bushings (the nearest bores), the crown thumb nut's
+  exact length, and the KWM bushing heights, which vary by maker (the design takes ±0.1 mm on each;
+  measure them on arrival). Brass M2 DIN 963 screws and 2.5 mm M2 nylon spacers have no confirmed
+  US stock (BOM.md §C has UK/EU sources and US fallbacks).
 - **8-flange trays** may need SendCutSend's manual review (see BOM.md).
 - **Laser-cut module-0.8 gears** in .040" brass are fine at hand-setting speeds and for a gauge
   motor, with 0.22–0.36 mm of designed backlash. Every pair is spaced 0.1 mm wider than

@@ -3,9 +3,9 @@
 Prices are rough USD estimates from late 2026 for **one** instrument. Check current prices
 before ordering. Every fabricated part comes from `out/`, which `cad/build.py` regenerates.
 
-**Estimated total ≈ $700–880**: SendCutSend ≈ $305–390, electronics ≈ $135–170 (carrier PCB and
+**Estimated total ≈ $655–810**: SendCutSend ≈ $310–395, electronics ≈ $135–170 (carrier PCB and
 its factory assembly included), hardware and consumables ≈ $35–60, and the movement's catalogue
-parts (§B, ≈ $225 plus about $30 shipping from five suppliers, pack overage included). Not included: the hinge (§C, needs a quote) and the thumbwheels (§C, needs
+parts (§B, ≈ $135 plus about $45 shipping from five suppliers, pack overage included). Not included: the hinge (§C, needs a quote) and the thumbwheels (§C, needs
 a Misumi quote). Tools are listed separately in [§G](#g-tools) (≈ $330 starting from nothing;
 skip whatever you already own).
 
@@ -43,8 +43,9 @@ and quantity, e.g. `gear_sensor_I_32T__brass-040in__qty1.dxf`. The same list is 
 | `hand_cap_rosette` | Brass 260 .040" | 1 | Ø10 centre cap |
 | `hinge_backing_body` | Brass 260 .063" | 1 | **On hold** (`out/sendcutsend_on_hold/`). Strip inside the upper shell's hinge wall; **you tap its four Ø1.6 holes M2** so it is the nut for the hinge screws (ASSEMBLY.md §1.4). SendCutSend's tapping needs parts at least 1 × 1.5", and this strip is 11 mm tall |
 | `hinge_gauge` | **Aluminium 5052 .063"** | 1 | **On hold** (`out/sendcutsend_on_hold/`). **Tool**: checks the hinge's cut and lid-leaf trim, and is the drilling template for the six leaf holes (ASSEMBLY.md §3.6) |
-| `hand_setting_tool` | **Aluminium 5052 .063"** | 1 | **Tool**: presses each hand flush with its arbor (ASSEMBLY.md §7) |
-| `shaft_jig` | **Aluminium 5052 .063"** | 1 | **Tool**: as thick as P1 and drilled like it; sets the collars on the sensor and knob shafts and gear I on arbor I, and holds the arbor mandrels (ASSEMBLY.md §2) |
+| `hand_setting_tool` | **Aluminium 5052 .063"** | 1 | **Tool**: presses each hand down onto the hand feeler (ASSEMBLY.md §7) |
+| `shaft_jig` | **Aluminium 5052 .063"** | 1 | **Tool**: as thick as P1 and drilled like it; sets the collars on the sensor and knob shafts and gear I on arbor I, holds the arbor mandrels, and is the gluing base for P2's bushings (ASSEMBLY.md §1.5, §2) |
+| `hand_feeler` | **1075 blue-tempered spring steel .015"** | 1 | **Tool**: 30 mm square, one hand thick, a slot on each side; sets each hand one hand-thickness above the one below (ASSEMBLY.md §7.2) |
 
 **Ordering notes**
 - Add **deburring** to the plates if offered for that thickness. The case parts will be hand-finished anyway.
@@ -66,44 +67,55 @@ and quantity, e.g. `gear_sensor_I_32T__brass-040in__qty1.dxf`. The same list is 
 ## B. Movement parts (catalogue)
 
 There is no turned-parts kit. Every arbor, shaft, bushing, spacer and the crown is a catalogue part
-that arrives at its final length; nothing is cut or turned. Heights come from DIN 988 shim washers
-(glued collars and loose spacers), flush ends and the laser-cut `shaft_jig` (§A). The CAD lists each
-part with its supplier code in [`out/stock_and_bought_parts.csv`](out/stock_and_bought_parts.csv).
-Prices are late-2026 list prices for the pack you have to buy.
+that arrives at its final length; nothing is cut or turned. Gear heights come from DIN 988 shim washers
+(glued collars and loose spacers), hand heights from the laser-cut `hand_feeler`, and pin positions
+from the laser-cut `shaft_jig` (§A). The CAD lists each part with its supplier code in
+[`out/stock_and_bought_parts.csv`](out/stock_and_bought_parts.csv). Prices are December 2026 list
+prices for the pack you have to buy.
+
+**KWM bushing heights vary by maker.** Timesavers' American-made KWM bushings measure 0.1–0.3 mm under
+the KWM chart (L115 and L121 2.7 mm instead of 3.0, L90 1.9 instead of 2.0, L28 1.4 instead of 1.5).
+The CAD uses the measured heights and works with each ±0.1 mm, because no bushing height or stack
+length sets a gear or a hand: **measure a few of each on arrival** (ASSEMBLY.md §2) and, if your
+L115s are taller than 2.75 mm, use a 0.2 mm `spacer_II` instead of 0.3.
 
 | Item | Supplier and part | Used | Pack | ≈ $ | Notes |
 |---|---|---|---|---|---|
 | Arbor I: Ø2 × 22 mm 316 stainless dowel pin, ISO 2338 m6 | McMaster **93600A163** | 1 | 5 | 11 | The pin's length isn't critical: its bottom end hangs free in the bay. 93600A249 (20 mm) also fits |
 | Arbor II: 304 stainless precision pipe, OD 2.5 / ID 2.1 ±0.02, 10 mm | Misumi **SPLN2.5-10** | 1 | 1 | 6 | Runs on arbor I with 0.1 mm play |
 | Gauge tube: the same pipe, 11 mm | Misumi **SPLN2.5-11** | 1 (tool) | 1 | 6 | Sets gear I on arbor I with the shaft jig (§2.3) and is arbor III's mandrel |
-| Arbor III: KWM brass bushings **L115** (bore 2.6, 3.0 tall, OD 3.5) ×2 + **L48** (2.6, 2.0, 3.5) | clockworks.com, KWM | 2 + 1 | 20 each | 36 | Glued end to end on the gauge tube: 8.0 mm, runs on arbor II |
-| Needle arbor: KWM **L121** (bore 3.6, 3.0 tall, OD 5.9) ×2 | clockworks.com | 2 | 20 | 18 | Glued end to end on a Ø3.5 drill blank: 6.0 mm, runs on arbor III |
-| Cannon: KWM **L133** (bore 6.0, 3.0 tall, OD 8.7) | clockworks.com | 1 | 20 | 18 | P2's centre bushing; the needle arbor runs in it |
-| Plate bushings: KWM **L90** (bore 2.1, 2.0 tall, OD 3.5), **L28** (3.2, 1.5, 3.5), **L30** (4.2, 1.5, 5.9) | clockworks.com | 1, 6, 6 | 20 each | 54 | Glued flush on glass with Loctite 638, oil sink up (§1.5) |
+| Arbor III: KWM **L-115** (bore 2.6, OD 3.5, 2.7 mm measured) ×3 | Timesavers American-made KWM, item **30715** | 3 | 20 | 8.50 | Glued end to end on the gauge tube: 8.1 mm, runs on arbor II |
+| Needle arbor: KWM **L-121** (bore 3.6, OD 5.9, 2.7 mm measured) ×2 | Timesavers, item **30721** | 2 | 20 | 8.50 | Glued end to end on a Ø3.5 drill blank: 5.4 mm, runs on arbor III |
+| Cannon: KWM **L-133** (bore 6.0, OD 8.7, 3.0 mm) | Timesavers, item **30733** | 1 | 20 | 9.75 | P2's centre bushing; the needle arbor runs in it |
+| Centre bushing: KWM **L-90** (bore 2.1, OD 3.5, 1.9 mm measured) | Timesavers, item **30690** | 1 | 20 | 8.50 | Arbor I in P1; gear I runs on a 0.4 mm spacer on it |
+| Sensor bushings: KWM **L-28** (bore 3.2, **OD 5.9** (series V), 1.4 mm measured) | Timesavers, item **30628** | 6 | 20 | 8.50 | Flush with P1's top and P2's underside |
+| Knob bushings: KWM **L-129** (bore 5.2, OD 8.7, 3.0 mm) | Timesavers, item **30729** | 6 + 3 (jig) | 20 | 9.75 | Under P1 (too wide for its edge) and flush with P2's underside, standing 1.4 mm above it. Three spares are feet for the shaft jig (§2.2) |
 | Sensor shafts: Ø3 × 14 mm 316 stainless dowel pin | McMaster **93600A364** | 3 | 25 | 12 | 14 mm, not 12: the shaft has to reach from the magnet to P2 |
-| Knob shafts: Ø4 × 12 mm 316 stainless dowel pin | McMaster **93600A434** | 3 | 10 | 10 | |
-| Thumbwheel sleeves: precision straight spacer, 304 stainless, OD 5 × ID 4 × L 7.4 | Misumi **DWSSS** (configure D5, V4, L7.4) | 3 | 1 | 15 | Steps the Ø4 shaft up to the thumbwheel's 5 mm bore and is the shaft's top end stop. Confirm the code in the configurator |
-| Shim washers DIN 988, A2, **3 × 6**: 0.2 mm ×6, 0.3 ×2, 0.5 ×2, 1.0 ×7 | Accu **HSHN-3-6-0.2-A2**, **-0.3-**, **-0.5-**, **-1-** | 17 | singles | 12 | Sensor-shaft collars (0.4, 2.2, 3.5 mm), the gear spacers on arbors I and II (0.8, 0.3), 3 jig shims and 2 gauge shims for the crown |
-| Shim washers DIN 988, A2, **4 × 8**: 0.2 mm ×6, 0.3 ×1 | Accu **HSHN-4-8-0.2-A2**, **HSHN-4-8-0.3-A2** | 7 | singles | 5 | Knob-shaft collars (0.4 mm) and the gear spacer on arbor III |
-| Sensor magnets: Ø6 × Ø3 hole × 3 mm N38 ring, diametrically magnetised | BuyNeoMagnets **R-06-03-03-DN** | 3 | 10 | 10 | On the sensor shafts' bottom ends, 0.7 mm above the AS5600s. The §4.4 bench test borrows them |
+| Knob shafts: Ø5 × 16 mm 316 stainless dowel pin, m6 | Accu **HDP-5-16-A4** (DIN 7) | 3 | singles | 4 | The thumbwheel's 5 mm H7 bore goes straight on (a slide or light press). McMaster's 93600A Ø5 × 16 is the US-stocked equivalent: look up its code |
+| Shim washers DIN 988, A2, **3 × 6**: 0.2 mm ×8, 0.3 ×2, 0.5 ×2, 1.0 ×7 | Accu **HSHN-3-6-0.2-A2**, **-0.3-**, **-0.5-**, **-1-** | 19 | singles | 10 | Spacers under gear I and on gears I, II (0.4, 0.8, 0.3); sensor collars (0.4, 2.2, 3.5); 3 jig shims; 2 crown gauge shims |
+| Shim washers DIN 988, A2, **4 × 8**: 0.5 mm ×1, 0.2 ×2 | Accu **HSHN-4-8-0.5-A2**, **HSHN-4-8-0.2-A2** | 3 | singles | 2 | The 0.7 mm spacer on gear III; the cannon shim (tool) |
+| Shim washers DIN 988, A2, **5 × 10**: 0.2 mm ×6, 1.0 ×6, 0.3 ×3 | Accu **HSHN-5-10-0.2-A2**, **-1-**, **-0.3-** | 15 | singles | 8 | Knob collars under (0.4) and on top of (2.3) each thumbwheel |
+| Sensor magnets: Ø6 × Ø3 hole × 3 mm N38 ring, diametrically magnetised | BuyNeoMagnets **R-06-03-03-DN** | 3 | 10 | 15.59 | On the sensor shafts' bottom ends, 0.7 mm above the AS5600s. The §4.4 bench test borrows them |
 | Crown: M2 brass high thumb nut, Ø10 knurled, 6 mm | Accu **ZTNM2S-BR** | 1 | 1 | 4 | |
 | Crown stem: M2 × 8 set screw, DIN 913, A2 | e.g. Accu SSF-M2-8-A2 | 1 | 1 | 1 | Loctite 222 in the thumb nut, 3.6 mm proud |
 | Crown retainer: M2 brass hex nut, 4 mm AF | any (the USB breakout's nuts) | 1 | — | — | Inside the wall; sets the crown's 0.6 mm travel |
 
-**≈ $225** in parts (seven KWM packs are $126 of it, most of each pack spare) plus about $30 of
-shipping. Spare pins, bushings and shims cover a dropped part. KWM bushings come in packs of 20 from
-clockworks.com ("KWM Mechanical Clock Bushings"); all are brass with an oil sink on one end.
+**≈ $135** in parts (six Timesavers KWM packs are $53.50 of it, most of each pack spare) plus about
+$45 of shipping: **Accu ships from the UK (≈ $17)**, and McMaster, Timesavers, BuyNeoMagnets and
+Misumi each charge a few dollars. KWM bushings are brass with an oil sink on one end; Timesavers'
+American-made 20-packs ($8.50, $9.75 for the series-VI L-129 and L-133) have all six sizes in stock
+(item number = 30600 + the L number); clockworks.com doesn't list L121.
 
 ## C. Fasteners and fittings
 
 | Item | Qty | ≈ $ | Notes |
 |---|---|---|---|
 | M2 brass hex standoff, **female-female 12 mm**, 4 mm AF | 3 | 3 | Bay posts (carrier PCB → P1); none at the top-right corner (crown switch) |
-| M2 nylon round spacer, 2.5 mm long, Ø4.0 OD, Ø2.2 bore: **Ettinger 005.81.025** | 3 | 1 | Floor → carrier PCB (keeps the board off the brass). Sold by Ettinger (packs of 100) and Bürklin (18H0153); any M2 nylon spacer 2.5 mm long and ≤ Ø5 OD will do |
+| M2 nylon round spacer, **2.5 mm long**, ≤ Ø5 OD, ≥ Ø2.2 bore | 3 | 1 | Floor → carrier PCB (keeps the board off the brass); the length sets the bay height. No US-stocked 2.5 mm M2 nylon spacer was confirmed (Dec 2026): any M2 nylon round spacer 2.5 mm long and ≤ Ø5 will do. EU: **Ettinger 005.81.025** (Ø4.0 × 2.5, packs of 100; Bürklin 18H0153 ships to the US) |
 | M2 × 4 brass hex standoff, **female-female**, 4 mm AF | 1 | 1 | Under P1 at the top-right corner (no bay post there) |
 | M2 brass hex standoff, **male-female 8 mm**, 4 mm AF, 5 mm stud: **Würth 971080244** (DigiKey 732-12911-ND) | 8 | 5 | Four gear posts (P1 → P2) and four hand posts (P2 → top face): one part. Its 5 mm female thread takes the next post's stud (3.4 mm in) and the top screws |
-| M2 × 8 brass slotted **countersunk** screw, DIN 963, 90° | 3 | 2 | Flush in the floor → spacer → PCB → bay standoff; length includes head. Westfield Fasteners WF35489 (packs of 10) |
-| M2 × 4 brass slotted **countersunk** screw, DIN 963, 90° | 8 | 3 | Four flush in the top face (into the hand posts) and four in the fixed hinge leaf (into the tapped backing strip); length includes head. Model Fixings MF-CS04BR or Westfield WF35483 (packs of 10–15) |
+| M2 × 8 brass slotted **countersunk** screw, DIN 963, 90° | 3 | 2 | Flush in the floor → spacer → PCB → bay standoff; length includes head. **No US stock in brass**: UK sources Westfield Fasteners WF35489 (packs of 10) or Model Fixings (both ship overseas). US fallback: A2 stainless DIN 963 (Accu SFK-M2-8-A2, or McMaster), which shows as silver heads |
+| M2 × 4 brass slotted **countersunk** screw, DIN 963, 90° | 8 | 3 | Four flush in the top face (into the hand posts) and four in the fixed hinge leaf (into the tapped backing strip); length includes head. **No US stock in brass**: Model Fixings MF-CS04BR (ships overseas) or Westfield WF35483 (packs of 10–15). US fallback: A2 stainless DIN 963 (Accu SFK-M2-4-A2, or McMaster): silver heads |
 | **Thumbwheel gear**: Misumi **GEAHB0.8-25-5-A-5** (free-cutting brass, module 0.8, 20° PA, shape A: no hub, 25 teeth, 5 mm face, 5 mm bore H7) | 3 | Quote | One solid gear per knob, on its stainless sleeve (§B) with Loctite 638. Misumi's brass range has no 26T and offers a 4 mm bore only up to 23T; the 25T part is in its catalogue, but confirm it in the us.misumi-ec.com cart before ordering (individual accounts pay by card). KHK's brass BSS0.8 gears have a long hub that doesn't fit |
 | Brass hinge, **Guden BR05050404-72**, supplied cut to 63.5 mm | 1 | Quote | .040" sheet, .091" pin, .500" pitch, 1.060" open width. Ask for five knuckles with both end knuckles on one leaf, pin staked, and the other (lid) leaf trimmed to 5.6 mm from the pivot; quote it with the §0 sample. Cutting it from the 72" stock yourself is the fallback (ASSEMBLY.md §3.6). |
 | M1.6 × 4 DIN 963 countersunk screw, 90°, Ø3.0 mm head, brass | 2 | see note | Flush in the lid hinge leaf, so visible. Brass M1.6 is hard to buy in small numbers: ask Model Fixings (they take requests for other sizes) or buy Aspen's box of 300 (ME193, about $170); A2 stainless (Accu SFK-M1.6-4-A2) fits but shows as two small silver heads |
@@ -141,10 +153,10 @@ header with part numbers. Summary:
 | Male header strip 0.1", 1×40 | 1 | 1 | Speaker pins, J1/J2 |
 | Resistors ¼ W metal film: **10 kΩ × 3, 47 kΩ × 3** | 6 | 1 | Hand-sensor dividers |
 | 100 µF 16 V electrolytic, radial Ø6.3 × 7 mm, 2.5 mm pitch: Panasonic ECE-A1CKA101 | 1 | 0.3 | VBAT bulk cap |
-| LiPo 1S 3.7 V, **402535** (≈4 × 25 × 35 mm, about 300 mAh), **JST-PH 2.0** lead (with protection circuit) | 1 | 6–9 | Anything ≤ 4.5 × 25 × 35 mm fits. Plugs into J8; check the polarity (PCB README) |
+| LiPo 1S 3.7 V, **402535** (≈4 × 25 × 35 mm, about 300 mAh), with protection circuit and a **JST-PH 2.0 mm** lead | 1 | 6–9 | Anything ≤ 4.5 × 25 × 35 mm fits. **Check the connector**: many 402535 listings (e.g. EEMB's Amazon 10-pack) use a 1.25 mm plug, which won't fit J8; the listing must say JST-PH 2.0. Plugs into J8; check the polarity (PCB README) |
 | **C&K OS102011MA1QN1** right-angle slide switch | 1 | 1 | Power, on the carrier |
 | **JST S2B-PH-K-S** side-entry 2-pin socket | 1 | 0.5 | Battery socket J8 on the carrier |
-| **Adafruit USB Type C breakout** (#4090) + 2× M2 × 10 brass DIN 84 cheese-head screws (Accu SFE-M2-10-BR), 2 M2 brass nuts and 2 M2 nylon spacers 5 mm long, Ø4.0 (Ettinger 005.81.050) | 1 | 4 | Wall USB-C port, screwed to the carrier |
+| **Adafruit USB Type C breakout** (#4090) + 2× M2 × 10 brass DIN 84 cheese-head screws (Accu SFE-M2-10-BR), 2 M2 brass nuts and 2 nylon spacers 5 mm long, ≤ Ø5 (RAF Electronic Hardware M0504-25-N, Ø4.5, M2.5 bore 2.7, Mouser 761-M0504-25-N, US stock; or Ettinger 005.81.050, EU) | 1 | 4 | Wall USB-C port, screwed to the carrier |
 | Short USB-C cable with data (thin), cut to ~6 cm | 1 | 3 | ProS3 → carrier J7 |
 | Speaker: **Same Sky CMS-28468N** (Ø28 × 4.6 mm, 8 Ω, 0.5 W rated / 1 W max, solder pads) | 1 | 4 | Mouser 490-CMS-28468N. Any 28 mm, 8 Ω, ≥ 0.5 W speaker ≤ 5 mm thick fits; Adafruit #1890 is only 0.25 W |
 | **INMP441** I2S MEMS microphone module, the **round** Ø14 mm board | 1 | 3 | Sold round and square; the square one isn't modelled |
@@ -188,7 +200,7 @@ the gauge tube is in §B.
 | Temperature-controlled soldering iron, fine chisel tip (e.g. Pinecil) | §4 module header pins (and the carrier if not factory-assembled), §5 speaker and mic pigtails; releasing a Loctite 638 joint (§11) | 35 | Electronics only |
 | **90° zero-flute (cross-hole) countersink**, ~6 mm (1/4") body, for holes down to 1.6 mm, + T-handle | §1 seven case screw seats, §3 six hinge-leaf seats | 20 | Must be **90°**, not the common US 82°. Finished rim Ø3.8–3.9 mm (M2), Ø3.0–3.1 mm (M1.6) |
 | Digital calipers | §1 measuring the gears and countersink rims, §2 sorting the movement parts | 20 | |
-| **Metric drill blanks** (HSS gauge pins), 25 mm or longer: **Ø3.2 ×3, Ø4.2 ×3, Ø3.5 ×1** | §1 lining up the bushing pairs while the Loctite cures (exactly the bushing bores); §2.1 the needle arbor's mandrel | 15 | Reusable |
+| **Metric drill blanks** (HSS gauge pins), 25 mm or longer: **Ø3.2 ×3, Ø5.2 ×3, Ø3.5 ×1** | §1 centring P1's knob bushings and lining up the bushing pairs while the Loctite cures (exactly the bushing bores); §2.1 the needle arbor's mandrel | 15 | Reusable |
 | Rotary tool (Dremel) + reinforced cut-off wheels | Only if you cut the hinge from stock yourself (§3.6) | 50 | Wear safety glasses |
 | Drill (cordless or drill press), low speed, with **Ø1.8 mm** and **Ø2.4 mm** HSS bits | §3 drilling the hinge leaves through `hinge_gauge` | — | Assumed owned; bits ≈ $5 |
 | Automatic centre punch | Only if you cut the hinge yourself (staking the pin) | 10 | |

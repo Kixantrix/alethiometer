@@ -34,9 +34,10 @@ collar is wider than the bushing bore, so the shafts can only go in from P1's si
 
 **Recommendation.** Align with plain drill blanks, exactly the shaft diameters, slid through both plates from above.
 
-**Resolution.** Each plate's bushings are glued flat on glass, the frame is screwed together on its
-standoffs, and three Ø3.2 and three Ø4.2 mm drill blanks (`align_pin_*`, in the tool list) line the
-pairs up while the 638 cures (§1.5–1.6). The shafts are fitted once.
+**Resolution.** P1's bushings are glued and cured flat on glass, P2's on the shaft jig; the frame is screwed
+together on its standoffs, and three Ø3.2 and three Ø5.2 mm drill blanks (`align_pin_*`, in the
+tool list, exactly the bushing bores) line P2's wet bushings up with P1's (§1.5–1.6). The shafts
+are fitted once.
 
 Seen in: 1.5 Glue the bushings into P1 and P2; 1.6 Line up the bushing pairs with drill blanks
 
@@ -121,7 +122,7 @@ coaxed onto all of them together.
 
 **Recommendation.** Lead-in chamfers on the tips and bushing bores, and knob shafts slightly longer.
 
-**Resolution.** The shafts are dowel pins, whose ends come chamfered; the knob shafts stand 0.8 mm proud of P2 and
+**Resolution.** The shafts are dowel pins, whose ends come chamfered; the knob shafts stand 1.8 mm proud of P2 and
 the cannon picks up the needle arbor first, so P2 is centred and levelled before the sensor shafts
 have to find their bushings.
 Sensor shafts stay flush: the needle sweeps 0.45 mm above them.

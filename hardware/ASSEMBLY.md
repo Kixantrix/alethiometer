@@ -6,8 +6,10 @@ This is an unbuilt prototype. The hinge is one purchased brass hinge held by flu
 The thumbwheels are bought solid gears, and every arbor, shaft, bushing, spacer and the crown is a
 catalogue part that arrives at its final length (stainless dowel pins, a precision stainless tube,
 KWM brass clock bushings, DIN 988 shim washers, a thumb nut), so nothing in the movement is cut,
-turned or soldered. Each part is pushed on until it stops on a shim stack, a flush end or the
-laser-cut **shaft jig**, with a drop of Loctite. The only soldering is electrical: the
+turned or soldered. Each part is pushed on until it stops on a shim stack, a flush end, the
+laser-cut **shaft jig** or the **hand feeler**, with a drop of Loctite. KWM bushing heights vary
+by maker, so none of them sets anything critical: measure yours on arrival (§2) and expect
+0.1–0.3 mm under the chart. The only soldering is electrical: the
 modules' header pins, the speaker and mic leads (which plug into the carrier) and the USB cable
 into J7. The carrier itself is best ordered factory-assembled (§4.1). Read the fabrication hold
 and joint status below before buying parts.
@@ -32,16 +34,17 @@ the guide script.
 
 | Level | Height above P1 bottom | What lives there |
 |---|---|---|
-| P1 (base plate) | 0 – 1.6 | KWM bushings for every shaft, flush with P1's underside (the centre one stands 0.4 proud) |
-| L0 | 2.0 | hand-I gear (on the centre bushing) + sensor-I gear; bottom of all thumbwheels |
+| P1 (base plate) | 0 – 1.6 | KWM bushings flush with P1's top face; the knob shafts' L129s glued under P1 (−3.0 – 0) |
+| L0 | 2.0 | hand-I gear (on a 0.4 mm spacer on the centre bushing) + sensor-I gear; bottom of all thumbwheels |
 | L1 | 3.8 | hand-II gear (on a 0.8 mm spacer) + sensor-II gear |
-| L2 | 5.1 | hand-III gear (on a 0.3 mm spacer) + sensor-III gear (thumbwheels end at 7.0) |
-| L3 | 6.5 | needle gear (on a 0.3 mm spacer) + X27 motor gear |
-| P2 (dial plate) | 9.6 – 11.2 | top bushings and the cannon, flush with the dial face; dial sticker |
+| L2 | 5.1 | hand-III gear (on a 0.3 mm spacer) + sensor-III gear (thumbwheels end at 7.0, top collars at 9.3) |
+| L3 | 6.8 | needle gear (on a 0.7 mm spacer) + X27 motor gear |
+| P2 (dial plate) | 9.6 – 11.2 | bushings flush with its underside (the knob ones stand 1.4 above it); the cannon flush with the dial face; dial sticker |
 
-Above the dial (measured from the top of P2): needle +0.43, hand III +1.55, hand II +2.23,
-hand I +3.02, cap +3.40 (top of cap and arbor I +4.42). The crystal's underside sits at +6.4.
-You never measure these: every height is set by a shim stack, a flush end or the shaft jig.
+Above the dial (measured from the top of P2): needle +0.38, hand III +1.58, hand II +2.34,
+hand I +3.10, cap +3.48 (top of cap +4.50). The crystal's underside sits at +6.4. You never
+measure these: gear heights come from shim stacks, hand heights from the hand feeler (one hand's
+thickness, 0.38 mm, between each pair), and pin positions from the shaft jig.
 
 ## Tools and consumables
 
@@ -166,46 +169,57 @@ keeping the tap square. Blow out the chips and run an M2 screw through each hole
 
 ### 1.5 Glue the bushings into P1 and P2
 
-No shaft runs in a laser-cut hole. Each plate hole takes a **KWM brass clock bushing**, and its
-shaft runs inside it with 0.1–0.2 mm of play, so every shaft is located precisely whatever the
-laser tolerance. The plate holes are drawn 0.1 mm over the bushing, so they go in by hand.
-Each bushing has an oil sink (a shallow cone) at one end: it always ends up **facing the dial**.
+No shaft runs in a laser-cut hole. Each takes a **KWM brass clock bushing**, and its shaft runs
+inside it with 0.1–0.2 mm of play, so every shaft is located precisely whatever the laser
+tolerance. The plate holes are drawn 0.1 mm over the bushing, so they go in by hand. Each
+bushing has an oil sink (a shallow cone) at one end, which always ends up **facing the dial**,
+and each is glued **flush with the face its shaft's collar bears on**; any extra length stands
+out on the other side.
 
-- **P1** (7 bushings): lay it **underside down** on a flat glass plate. Put a dab of Loctite 638
-  round each bushing and drop it in, **oil sink up**, until it touches the glass: three L28
-  (sensor), three L30 (knob) and the 2 mm-tall L90 in the centre, which then stands 0.4 mm
-  proud of P1's top face (gear I runs on it).
-- **P2** (7): lay it **dial side down** on the glass and drop in three L28, three L30 and the
-  big L133 **cannon** in the centre, each **oil sink down** onto the glass. They are flush with
-  the dial face; the cannon stands 1.4 mm out of the back.
+- **P1**, top face down on a flat glass plate: put a dab of Loctite 638 round the centre **L90**
+  and the three sensor **L28**s and drop each in, **oil sink down**, until it touches the glass
+  (the L90 then stands 0.3 mm out of the underside). The knob shafts' **L129**s (Ø8.7) are too
+  wide for P1's edge, so they go *under* P1: stand a Ø5.2 drill blank through each knob hole
+  onto the glass, and slide an L129 down it, oil sink up, onto P1's underside with 638 on its
+  face. Leave P1 there for an hour.
+- **P2**, underside down on the **shaft jig** (jig on the glass): drop in the three L28s and
+  three L129s, oil sink up, until they rest on the jig (flush with P2's underside; the L129s
+  stand 1.4 mm out of the dial side). Put a 0.2 mm 4 × 8 shim on the glass in the jig's big
+  centre hole and drop the **L133 cannon** in, oil sink up, onto it: it ends flush with the
+  dial face, whatever its exact height. Go straight on to the next step while P2's 638 is wet.
 
-Go straight on to the next step while the 638 is wet (it takes about 10 minutes to grab).
+*Apply:*
 
-*Apply:* Loctite 638: outside of each bushing; oil sink up
+- Loctite 638: flush with P1's top face; the L129s under P1
+- Loctite 638: P2 on the shaft jig; cannon on a 0.2 mm shim
 
 *Tools:*
 
 - flat glass plate
+- shaft jig
+- 3 × Ø5.2 mm drill blanks
+- 0.2 mm 4 × 8 shim
 - tweezers
 
 *Design review:* [F1: Bushing alignment procedure can't be followed as written](assembly/FINDINGS.md#f1)
 
 ### 1.6 Line up the bushing pairs with drill blanks
 
-Screw P1 onto its three **M2×12 F-F** bay standoffs and the short **M2×4 F-F** corner standoff
-with the four **M2×8 M-F** gear standoffs from above. Lower P2 (with its wet bushings) onto the
-gear standoffs and screw the four hand standoffs (also **M2×8 M-F**) through it.
+Screw P1 (its bushings cured) onto its three **M2×12 F-F** bay standoffs and the short **M2×4
+F-F** corner standoff with the four **M2×8 M-F** gear standoffs from above. Lift P2 (with its
+wet bushings) off the jig, lower it onto the gear standoffs and screw the four hand standoffs
+(also **M2×8 M-F**) through it.
 
-Slide a **Ø3.2 mm drill blank** through each sensor bushing pair and a **Ø4.2 mm blank** through
+Slide a **Ø3.2 mm drill blank** through each sensor bushing pair and a **Ø5.2 mm blank** through
 each knob pair, from the top through both plates: the blanks are exactly the bushing bores, so
-each lines its two bushings up as the 638 cures. Spin each blank once, then leave the frame
-standing on its standoffs for an hour.
+each lines P2's bushing up with P1's as the 638 cures. Spin each blank once, then leave the
+frame standing on its standoffs for an hour.
 
-*Apply:* Loctite 638: P2's bushings and cannon, glued on the glass; oil sink down
+*Apply:* Check: P2's bushings still wet: the blanks line them up with P1's
 
 *Tools:*
 
-- 3 × Ø3.2 and 3 × Ø4.2 mm drill blanks (gauge pins)
+- 3 × Ø3.2 and 3 × Ø5.2 mm drill blanks (gauge pins)
 - 4 mm nut driver
 
 *Check:*
@@ -226,37 +240,43 @@ P1 stays on its standoffs: it is the movement frame from here on.
 ## 2. The catalogue parts and the shaft jig
 
 Nothing to cut or turn: every movement part arrives at its final length (see
-[BOM.md §B](BOM.md#b-movement-parts-catalogue)). Sort them onto a tray:
+[BOM.md §B](BOM.md#b-movement-parts-catalogue)). Sort them onto a tray, and **measure a few of
+each KWM bushing's height** with calipers: makers differ, and the design assumes Timesavers'
+measured heights (L90 1.9, L28 1.4, L115 2.7, L121 2.7, L129 and L133 3.0 mm) and tolerates
+±0.1 mm on each. Nothing critical rests on a bushing's height.
 
 | Part | Qty | What it is | What sets its position |
 |---|---|---|---|
-| `arbor_I` | 1 | Ø2 × 22 mm stainless dowel pin | Gear I runs on P1's centre bushing; the pin's top end is set by the shaft jig and gauge tube (§2.3); hand I and the cap flush with its top |
-| `arbor_II` | 1 | Ø2.5 / 2.1 × 10 mm stainless tube (Misumi SPLN2.5-10) | Gear flush with the bottom end, hand flush with the top end |
-| `arbor_III` | 1 (3 bushings) | KWM L115 + L115 + L48, glued end to end (§2.1): 8 mm, Ø3.5 / 2.6 | As arbor II |
-| `arbor_needle` | 1 (2 bushings) | KWM L121 + L121, glued end to end (§2.1): 6 mm, Ø5.9 / 3.6 | As arbor II |
-| `spacer_I`, `spacer_II`, `spacer_III` | 0.8, 0.3, 0.3 mm | DIN 988 shim washers, loose | Each sits on a gear and carries the next arbor |
-| `bushing_L90`, `bushing_L28`, `bushing_L30`, `cannon` (L133) | 1, 6, 6, 1 | KWM bushings | Flush with the plate face on the glass (§1.5) |
+| `arbor_I` | 1 | Ø2 × 22 mm stainless dowel pin | Gear I runs on a 0.4 mm spacer on P1's centre bushing; the pin's top end is set by the shaft jig and gauge tube (§2.3); hand I and the cap at its top |
+| `arbor_II` | 1 | Ø2.5 / 2.1 × 10 mm stainless tube (Misumi SPLN2.5-10) | Gear flush with the bottom end; ends inside hand II's hub |
+| `arbor_III` | 1 (3 bushings) | KWM L115 × 3, glued end to end (§2.1): 8.1 mm, Ø3.5 / 2.6 | Gear flush with the bottom end; ends inside hand III's hub. If the stack measures over 8.25 mm, use a 0.2 mm `spacer_II` instead of 0.3 |
+| `arbor_needle` | 1 (2 bushings) | KWM L121 × 2, glued end to end (§2.1): 5.4 mm, Ø5.9 / 3.6 | Gear flush with the bottom end; ends inside the needle's hub |
+| `spacer_0`, `spacer_I`, `spacer_II`, `spacer_III` | 0.4, 0.8, 0.3, 0.7 mm | DIN 988 shim washers, loose | Each sits under a gear and carries that arbor |
+| `bushing_L90`, `bushing_L28`, `bushing_L129`, `cannon` (L133) | 1, 6, 6, 1 | KWM bushings | Glued flush with the face the collar bears on (§1.5) |
 | `shaft_sensor_I/II/III` | 3 | Ø3 × 14 mm dowel pins | Collar glued by the shaft jig (§2.2) |
 | `collar_sensor_I/II/III` | 0.4, 2.2, 3.5 mm | DIN 988 3 × 6 shim stacks, glued | Rest on P1; the sensor gear sits on top |
 | `magnet_I/II/III` | 3 | Ø6 × Ø3 × 3 mm diametric ring magnets | Flush with the sensor shaft's bottom end (§5.3) |
-| `shaft_knob` | 3 | Ø4 × 12 mm dowel pins | Collar glued by the shaft jig (§2.2) |
-| `collar_knob` | 0.4 mm ×3 | DIN 988 4 × 8 shim stacks, glued | Rest on P1; the sleeve sits on top |
-| `sleeve_knob` | 3 | Ø5 × Ø4 × 7.4 mm stainless spacer (Misumi) | Thumbwheel flush with its bottom end; its top end stops 0.3 mm under P2 |
+| `shaft_knob` | 3 | Ø5 × 16 mm dowel pins | Collar glued by the shaft jig (§2.2); the thumbwheel's 5 mm bore sits straight on it |
+| `collar_knob`, `collar_knob_top` | 0.4, 2.3 mm ×3 | DIN 988 5 × 10 shim stacks, glued | Under the thumbwheel on P1; on top of it, 0.3 mm under P2 (the upward stop) |
 | `crown_knob`, `crown_stem`, `crown_nut` | 1 each | M2 brass thumb nut, M2 × 8 set screw, M2 nut | §6.2 |
 
 The **shaft jig** (`shaft_jig`, laser-cut aluminium, as thick as P1 and drilled like it) sets every
-distance between a pin's end and what is glued on it, so no length is ever measured. Wipe its
-faces with a trace of oil before each use so Loctite can't bond to it. The **gauge tube**
-(Misumi SPLN2.5-11) sets arbor I and is the mandrel for arbor III; a **Ø3.5 drill blank** is the
-mandrel for the needle arbor. Keep three 0.2 mm shims (`jig_shim`) with the jig. The **hinge body
-backing** (.063" brass, 63.5 × 11 mm) comes laser-cut with the SendCutSend order and is tapped in §1.4.
+distance between a pin's end and what is glued on it, so no length is ever measured, and is the
+gluing base for P2's bushings. Wipe its faces with a trace of oil before each use so Loctite can't
+bond to it. The **gauge tube** (Misumi SPLN2.5-11) sets arbor I and is the mandrel for arbor III;
+a **Ø3.5 drill blank** is the mandrel for the needle arbor. Keep three 0.2 mm 3 × 6 shims
+(`jig_shim`), a 0.2 mm 4 × 8 shim (`cannon_shim`) and three spare L129s (`jig_bushing`) with the
+jig. The **hand feeler** (`hand_feeler`, blued spring steel, one hand thick) sets the hands in §7.
+The **hinge body backing** (.063" brass, 63.5 × 11 mm) comes laser-cut with the SendCutSend order
+and is tapped in §1.4.
 
 ### 2.1 Glue up arbor III and the needle arbor
 
 Stand the gauge tube in the jig's Ø2.65 hole and the Ø3.5 drill blank in its Ø3.65 hole, the jig
-flat on the glass, each with a trace of oil. Slide two **L115** bushings and one **L48** down the
-tube (arbor III), and two **L121** down the drill blank (the needle arbor), with a thin film of
-Loctite 638 on the end faces only, plain ends together where you can. Press each stack down
+flat on the glass, each with a trace of oil. Slide three **L115** bushings down the tube
+(arbor III), and two **L121** down the drill blank (the needle arbor), with a thin film of
+Loctite 638 on the end faces only, plain ends together where you can. Their lengths only have to
+land within a hand's thickness, so the bushings' exact heights don't matter. Press each stack down
 onto the jig, turn it once on its mandrel so nothing bonds to it, and leave it an hour. Slide
 the finished arbors off: arbor III must spin freely on arbor II, and the needle arbor on arbor III.
 
@@ -284,12 +304,13 @@ and lower the shaft jig over the three pins so it rests on the shims. Slide each
 shims down onto the jig, the thinnest last: **I** 0.2 + 0.2 mm, **II** 1.0 + 1.0 + 0.2,
 **III** 1.0 + 1.0 + 1.0 + 0.5. Wick a drop of Loctite 638 into each stack from the top.
 
-**Knob shafts.** With the jig flat on the glass, push the three Ø4 × 12 pins down through its
-Ø4.2 holes onto the glass and slide two 0.2 mm 4 × 8 shims onto each, down onto the jig, with 638.
+**Knob shafts.** Stand the jig on three spare **L129** bushings, one under each Ø5.2 hole, push the
+three Ø5 × 16 pins down through jig and bushing onto the glass and slide two 0.2 mm 5 × 10 shims
+onto each, down onto the jig, with 638. Each shaft's bottom end will then be flush with the
+bottom of its L129 under P1, whatever that bushing's height.
 
-After an hour, slide the magnets and jig shims off the sensor shafts' bottom ends and the jig off
-downward. Each collar now sits as far up its pin as P1 is thick (plus the magnet and 0.2 mm on
-the sensor shafts), exactly as the shaft will hang in P1.
+After an hour, slide the magnets and jig shims off the sensor shafts' bottom ends and the jig and
+spare bushings off downward. Each collar now sits as far up its pin as it will hang in P1.
 
 *Apply:* Loctite 638: wick a drop into each stack
 
@@ -297,6 +318,7 @@ the sensor shafts), exactly as the shaft will hang in P1.
 
 - shaft jig
 - 3 jig shims (0.2 mm)
+- 3 spare L129 bushings
 - the three ring magnets as gauges
 - flat glass plate
 
@@ -304,11 +326,11 @@ the sensor shafts), exactly as the shaft will hang in P1.
 
 ### 2.3 Gear I on arbor I (shaft jig + gauge tube)
 
-Turn arbor I's pin **top end down** through the jig's Ø2.2 centre hole onto the glass, the jig
+Turn arbor I's pin **top end down** through the jig's Ø2.2 hole onto the glass, the jig
 flat on the glass. Slide the gauge tube (oiled) down over the pin onto the jig, put a drop of
 Loctite 638 in hand gear I's bore and slide it down onto the tube. Leave it an hour, then lift
 the pin out and slide the tube off. Gear I is now 12.6 mm from the pin's top end: that is what
-puts hand I and the cap 0.4 mm above hand II (§7.2). The pin's other end hangs free in the bay,
+puts arbor I's end inside the cap (§7.2). The pin's other end hangs free in the bay,
 so its length doesn't matter.
 
 *Apply:* Loctite 638: in gear I's bore
@@ -333,11 +355,11 @@ solder with permanent adhesive. Current construction of every joint:
 | Hinge to body/lid | Flush countersunk screws from outside: into a tapped backing strip (body), or washers and nuts (lid); removable. |
 | Opening stop | None added: the hinge leaves close on each other just past flat. |
 | Crystal | Glued to the underside of the top face on a 2 mm land, like a watch crystal (UV glue or crystal cement); replaced by softening the glue. |
-| Thumbwheels | One bought solid gear each, flush on a stainless sleeve over the knob shaft's shim collar, Loctite 638. |
+| Thumbwheels | One bought solid gear each, straight on the Ø5 knob shaft over a shim collar, Loctite 638; a glued shim stack on top is the shaft's upward stop. |
 | Sensor, hand and needle gears | On a glued shim collar, on gear I's centre bushing, or flush with an arbor end, Loctite 638 (no solder). |
 | Arbor III, needle arbor | KWM bushings glued end to end on a mandrel, Loctite 638. |
 | Spacers between the coaxial gears | Loose shim washers: each arbor rests on the gear below it. |
-| Cannon and plate bushings | KWM bushings in 0.1 mm-clearance holes, Loctite 638, flush with the glued face. |
+| Cannon and plate bushings | KWM bushings in 0.1 mm-clearance holes (P1's knob ones glued under P1), Loctite 638, flush with the face the collar bears on. |
 | Crown | Thumb nut on an M2 set screw, held inside by an M2 nut (Loctite 222); removable. |
 | Speaker and mic leads | Soldered at the speaker and mic; plug into PicoBlade headers J5 / J4 on the carrier. |
 | Bushings, collars, hands, magnets | Loctite 638 / epoxy; not designed to be taken apart. |
@@ -355,12 +377,14 @@ Before any gear is glued, put the whole hand train together dry and turn it (onl
 bushings, collars and gear I are glued so far). Gear bores are drawn only 0.08 mm over the
 shaft, so each gear runs centred; if one won't slide on, turn the matching drill through it by
 hand in a T-handle chuck: **2.6 mm** (hand gear II), **3.1 mm** (the sensor gears), **3.6 mm**
-(hand gear III), **6.0 mm** (needle gear).
+(hand gear III), **6.0 mm** (needle gear). The thumbwheels' 5 mm H7 bores on the Ø5 m6 shafts
+are a slide or a light press: don't drill them.
 
-Slide each gear onto its shaft or arbor without glue: thumbwheels onto their sleeves on the knob
-shafts, sensor gears onto their collars, hand gears onto the arbors. Nest the arbors in P1's centre
-bearing with their spacers (0.8 mm on gear I, 0.3 mm on gears II and III), stand the sensor and
-knob shafts in their bushings, lower P2 and screw the hand standoffs in. Then turn each thumbwheel through **two full turns** each way
+Slide each gear onto its shaft or arbor without glue: thumbwheels onto the knob shafts (with
+their top-collar shims loose on top), sensor gears onto their collars, hand gears onto the arbors.
+Nest the arbors in P1's centre bearing with their spacers (0.4 mm under gear I, 0.8 on gear I,
+0.3 on gear II, 0.7 on gear III), stand the sensor and knob shafts in their bushings, lower P2
+and screw the hand standoffs in. Then turn each thumbwheel through **two full turns** each way
 (its hand goes round 1.6 times), slowly, feeling for a tight spot; and hold each hand gear
 still and rock its sensor gear to feel the play. Loose gears may slip on their shafts here:
 that doesn't matter, it's the teeth you're testing.
@@ -388,15 +412,15 @@ that doesn't matter, it's the teeth you're testing.
 ### 3.2 Thumbwheels (×3)
 
 Each is one bought brass gear (Misumi GEAHB0.8-25-5-A-5: module 0.8, 25 teeth, 5 mm wide, 5 mm
-bore; see BOM.md §C) on a stainless sleeve (Misumi, Ø5 × Ø4 × 7.4 mm). Stand a sleeve on the
-glass, put a drop of Loctite 638 round it and press the thumbwheel down it until it touches the
-glass: flush with the sleeve's bottom end. Then slide the sleeve down a knob shaft with 638 until
-it sits on the collar. Its top end is the shaft's upward stop, 0.3 mm under P2.
+bore; see BOM.md §C) straight on its Ø5 knob shaft. Put a drop of Loctite 638 on the shaft above
+the collar and slide (or press gently, square) the thumbwheel down onto the collar. Then glue the
+top collar on it: two 1 mm and one 0.3 mm 5 × 10 shims with 638. That stack is the shaft's upward
+stop, 0.3 mm under P2.
 
 *Apply:*
 
-- Loctite 638: thumbwheel flush with the sleeve's bottom end
 - Loctite 638: on the shaft above the collar
+- Loctite 638: top collar: 1 + 1 + 0.3 mm
 
 ### 3.3 Sensor gears (×3)
 
@@ -419,7 +443,7 @@ already on arbor I (§2.3).
 
 ### 3.5 Motor gear onto the X27
 
-The 34T gear sits on the X27's **Ø1 output shaft**, with its bottom face 3.85 mm above the
+The 34T gear sits on the X27's **Ø1 output shaft**, with its bottom face 4.25 mm above the
 motor's front face (level L3). Press it on with a drop of Loctite 638 and trim the shaft
 0.3 mm above the gear: nip it with flush cutters rated for hard wire (the shaft is Ø1 steel),
 or take it down with a diamond file. Don't push hard on the shaft; support it from behind.
@@ -597,15 +621,17 @@ above (see [F9](assembly/FINDINGS.md#f9)).
 
 ### 5.1 Nest the arbors
 
-Drop arbor I into the centre bearing (its gear runs on the bushing), then nest the others, each
-sliding over the last with its spacer under it: the **0.8 mm** spacer (0.5 + 0.3 mm shims) on
-gear I, arbor II, the **0.3 mm** 3 × 6 shim on gear II, arbor III, the **0.3 mm** 4 × 8 shim on
-gear III, the needle arbor. The spacers stay loose and dry: each arbor rests on the gear below.
+Drop the **0.4 mm** spacer (two 0.2 mm 3 × 6 shims) onto the centre bushing and arbor I into it
+(its gear runs on the spacer), then nest the others, each sliding over the last with its spacer
+under it: the **0.8 mm** spacer (0.5 + 0.3) on gear I, arbor II, the **0.3 mm** 3 × 6 shim on
+gear II, arbor III, the **0.7 mm** spacer (0.5 + 0.2, 4 × 8) on gear III, the needle arbor. The
+spacers stay loose and dry: each arbor rests on the gear below.
 
 ### 5.2 Drop in the sensor and knob shafts
 
 Drop in the three sensor shafts, gears already on their collars, then the three knob shafts,
-thumbwheels already on their sleeves. Each collar rests on P1 round its bushing.
+thumbwheels and top collars already on. Each collar rests on P1 round its bushing; the knob
+shafts go down through P1 into their L129s underneath.
 
 ### 5.3 Magnets
 
@@ -670,7 +696,7 @@ The crown is three stock parts: an M2 brass knurled **thumb nut** (Ø10), an **M
 as the stem, and an **M2 nut** inside the wall.
 
 1. On the bench, screw the set screw into the thumb nut's inner end with a drop of Loctite 222
-   until **3.6 mm** stands out of it: stand the thumb nut on the shaft jig (its Ø2.2 centre hole)
+   until **3.6 mm** stands out of it: stand the thumb nut on the shaft jig (over its Ø2.2 hole)
    with two spare 1 mm 3 × 6 shims under it, and turn the screw in from the top until its end
    touches the glass through the hole (1.6 + 2 mm).
 2. Hold the M2 nut with tweezers inside the top-right corner, against the crown hole, and push the
@@ -752,7 +778,7 @@ directions. Gently rock the needle arbor with tweezers: you should feel a little
 ### 6.6 Lower P2 onto the shaft tips
 
 Lower P2 (its cannon already glued in) over the arbors and onto the shaft tips. The cannon finds the
-needle arbor first, then the three knob shafts, which stand 0.8 mm proud of P2; together they hold
+needle arbor first, then the three knob shafts, which stand 1.8 mm proud of P2; together they hold
 it level while you coax the sensor shafts (their ends are chamfered, like every dowel pin) into
 their bushings with tweezers. Screw the
 four **M2×8 M-F** hand standoffs through P2 into the gear standoffs.
@@ -805,17 +831,26 @@ The framing hands come blued (spring steel): no finishing. Polish the copper nee
 the hands by the hub; they are thin.
 
 Fit them in this order, each with a dot of Loctite 638 on its arbor and pointing at Hourglass.
-The laser-cut **`hand_setting_tool`** does the positioning: press it down over the arbors
-until it bottoms, and the hand under it is flush with its own arbor's end.
+Two laser-cut tools set the heights, so the arbors' lengths don't matter (each only has to end
+inside its hand's hub). The **hand feeler** is one hand's thickness of spring steel with a slot on
+each side, marked with 1–4 dots: slide the named slot round the arbors, flat on the dial plate or on the hand below.
+Then press the hand down onto it with the **hand-setting tool** hole with that many dots, hold it a
+minute, lift the tool and slide the feeler out sideways.
 
-- Needle on the needle arbor: press with the **one-dot** hole.
-- Hand III on arbor III: press with the **two-dot** hole.
-- Hand II on arbor II: press with the **three-dot** hole.
-- Hand I and the cap together: hand I onto arbor I's top end, the cap on top of it, then press
-  both down with the tool's plain end until the tool touches the end of the pin. The cap is
-  then flush with the pin and hand I sits 0.4 mm above hand II (set by §2.3).
+- **Needle**: feeler slot 1 on the dial plate (lift it over the dial sticker; it lies on P2's centre
+  ring and the cannon, inside the sticker), one-dot hole.
+- **Hand III**: slot 2 on the needle's hub, two-dot hole.
+- **Hand II**: slot 3 on hand III's hub, three-dot hole.
+- **Hand I and the cap** together: slot 4 on hand II's hub, hand I onto arbor I's top end, the cap
+  on top of it, four-dot hole. Arbor I's end finishes inside the cap.
 
 *Apply:* Loctite 638: a dot on each arbor top before its hand
+
+*Tools:*
+
+- hand feeler
+- hand-setting tool
+- Loctite 638
 
 ### 7.3 Test: Hand clearances
 
@@ -833,8 +868,8 @@ touch the dial anywhere.
 
 *If it fails:*
 
-- Two hands touch: press the lower one down again with the setting tool (it may not have gone fully flush); a bent spring-steel hand can be flattened on glass under a fingertip
-- The needle touches the dial: the sticker is lifted at its inner edge, or the needle wasn't pressed fully down with the one-dot hole
+- Two hands touch: the upper one wasn't set on the feeler, or an arbor stands proud of its hand; release that hand with heat (§11) and set it again on the feeler. A bent spring-steel hand can be flattened on glass under a fingertip
+- The needle touches the dial: the sticker is lifted at its inner edge, or the needle went on without the feeler under it
 
 ## 8. Upper shell, hinge and lid
 
@@ -937,14 +972,14 @@ press gently on the crown corner while turning knob I.
 *Check:*
 
 - Thumbwheels turn freely in their notches (1.2 mm clearance each side), with the same feel as before
-- No hand touches the crystal anywhere round (the cap clears it by about 2.0 mm)
+- No hand touches the crystal anywhere round (the cap clears it by about 1.9 mm)
 - The crown clicks; the USB-C plug goes in straight
 - Pressing the crown corner doesn't stiffen knob I
 
 *If it fails:*
 
 - A wheel rubs its notch: loosen the four top screws, centre the shell on the tray and retighten evenly
-- A hand touches the crystal: that hand wasn't pressed fully flush (§7.2); lift the shell (four screws) and re-press it
+- A hand touches the crystal: that hand wasn't set down on the feeler (§7.2); lift the shell (four screws) and set it again
 - The crown corner flexes into the train: tighten the corner standoff and gear standoff there; if it still flexes, report it in the design review (F8)
 
 ### What holds the two shells together
@@ -1044,7 +1079,7 @@ stops.
 | §4.4 | Bench test | `hands`, `home`, `sweep`, `tone`, `rec` | pcb/README.md bring-up checklist |
 | §6.5 | Motor mesh | `sweep` smooth both ways, a little rock | Sloppy: `gear_needle_17T_T` |
 | §6.7 | Whole movement | As the dry run; `hands` tracks each knob alone | Even out the hand standoffs; as the dry run |
-| §7.3 | Hand clearances | Paper passes between hands; nothing on the dial | Re-press with the setting tool |
+| §7.3 | Hand clearances | Paper passes between hands; nothing on the dial | Set the hand again on the feeler |
 | §8.7 | In the case | Wheels clear the notches, hands clear the crystal, crown corner stiff | Re-centre the shell; re-press a hand |
 | §9.1 | Lid | Full travel, flush heads, magnets close it | Countersink more; flip the magnet |
 | §10.3 | Accuracy | `hands` right everywhere; needle within 2.5° | Recalibrate; check the sensor |
@@ -1066,8 +1101,8 @@ isopropanol) before refitting with fresh 638.
 
 | Symptom | Fix |
 |---|---|
-| A knob is stiff | Check the sleeve sits on its collar, the thumbwheel is square on the sleeve and no Loctite reached the bushings; the case notch leaves 1.2 mm each side. Then the §3.1 dry-run checks. |
-| A hand drags its neighbour | Re-press the lower hand flush with the setting tool (§7.3). |
+| A knob is stiff | Check the thumbwheel sits square on its collar, its top collar clears P2 and no Loctite reached the bushings; the case notch leaves 1.2 mm each side. Then the §3.1 dry-run checks. |
+| A hand drags its neighbour | Set the upper hand again on the hand feeler (§7.2, §7.3). |
 | Hand reads the wrong symbol near one spot | Check the AS5600 is fully seated in its socket and level on its rest post (chip about 0.7 mm under the magnet), then recalibrate. |
 | Something electrical misbehaves | Lift the movement out (§8, *What holds the two shells together*) and probe the labelled test pads (see the [bring-up checklist](pcb/README.md#bring-up-checklist)). Any module can be pulled and swapped. |
 | The needle buzzes at the wrong end on wake | Set `MOTOR_PHASE_DIR = -1` in `firmware/src/config.h`. |

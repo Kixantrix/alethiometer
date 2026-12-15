@@ -24,7 +24,7 @@ supplier pages, checked in November 2026. Prices are estimates; the free instant
 | [D1](#d1) | Get the four outstanding quotes before any order | — | — | — | **Yes, first** |
 | [D2](#d2) | Tools in aluminium (P1 kept brass: it's visible) | — | −$5–10 | Low | **Done** (tools) |
 | [D3](#d3) | Relax the turned-part tolerances to what the fits need | — | likely −20–40 % on the kit | Low | Superseded by [the no-lathe movement](#no-lathe-movement-dec-2026) |
-| [M1](#no-lathe-movement-dec-2026) | No-lathe movement: catalogue pins, tube, KWM bushings and shims instead of the turned kit | the 31-part turned kit and its quote | ≈ $225 + shipping, a known price instead of a $100–250+ guess | Low–medium | **Done** (Dec 2026) |
+| [M1](#no-lathe-movement-dec-2026) | No-lathe movement: catalogue pins, tube, KWM bushings and shims instead of the turned kit | the 31-part turned kit and its quote | ≈ $135 + ≈ $45 shipping, a known price instead of a $100–250+ guess | Low–medium | **Done** (Dec 2026; vendor-checked 14 Dec) |
 
 Not worth changing (checked): [§N](#n-checked-and-kept).
 
@@ -193,7 +193,7 @@ have recovered, or we design for the AS5600L).
 | Case countersinks (9) and hinge-leaf countersinks (6) | By hand, 90° zero-flute | Known | Can't be bought: SendCutSend countersinks only ≥ .125" aluminium and plastics ([countersinking](https://sendcutsend.com/services/countersinking/)) |
 | P1, P2, overlay, backing strip, gears, cap | SendCutSend laser, brass | Known (instant quote) | Tools in aluminium ([D2](#d2)) |
 | Hands (blued spring steel .015"), needle (copper .032"), crystal (cast acrylic .063") | SendCutSend laser | Known | — |
-| Movement arbors, shafts, bushings, spacers, crown (no turned parts) | McMaster dowel pins, Misumi tube and sleeves, KWM bushings (clockworks.com), Accu shims and thumb nut, BuyNeoMagnets | Known (catalogue, BOM §B) | — |
+| Movement arbors, shafts, bushings, spacers, crown (no turned parts) | McMaster and Accu dowel pins, Misumi tube, KWM bushings (Timesavers), Accu shims and thumb nut, BuyNeoMagnets | Known (catalogue, BOM §B) | — |
 | Thumbwheels (3) | Misumi configurable brass spur gear, m0.8 26T, shape A, 5 mm face, Ø4 H7 | **Quote needed** (individual credit-card accounts are allowed; [account types](https://us.misumi-ec.com/service/new-account/)) | Fallback: stack of laser-cut .040" gears, but visibly laminated |
 | Hinge | Guden BR05050404-72, supplied cut and trimmed | **On hold**: curl not dimensioned; needs a sample | None found: solid-brass box hinges (Brusso) are 0.085" thick for mortising, not for .040" walls |
 | DIN 963 brass M1.6 and M2 countersunk screws, M2/M1.6 nuts | [Aspen Fasteners](https://www.aspenfasteners.com/m1-6-0-35-x-4mm-din-963-iso-2009-metric-machine-screws-flat-slot-drive-full-thread-brass/), [Accu](https://accu-components.com/us/countersunk-flat-head-screws/641864-SFK-M2-6-BR) | Known | — |
@@ -244,37 +244,58 @@ length, plus glue, shim washers and one new laser-cut jig.
 
 - **Arbors** (0.1 mm diametral play each): arbor I a Ø2 × 22 mm stainless dowel pin (McMaster
   93600A163); arbor II a Ø2.5 / 2.1 × 10 mm precision tube (Misumi SPLN2.5-10); arbor III three KWM
-  brass bushings glued end to end on a Ø2.5 mandrel (L115 + L115 + L48 = 8 mm, Ø3.5 / 2.6); the
-  needle arbor two KWM L121 (6 mm, Ø5.9 / 3.6); the cannon a KWM L133 (bore 6.0, OD 8.7) glued flush
-  in P2. Each arbor now rests on a loose DIN 988 shim spacer on the gear below it, so the gears stay
-  at their levels whichever way up the instrument is and the hands never rest on one another.
-- **Shafts**: Ø3 × 14 (sensor) and Ø4 × 12 (knob) stainless dowel pins in KWM L28 / L30 bushings;
+  L115 glued end to end on a Ø2.5 mandrel (8.1 mm measured, Ø3.5 / 2.6); the needle arbor two KWM
+  L121 (5.4 mm, Ø5.9 / 3.6); the cannon a KWM L133 (bore 6.0, OD 8.7) in P2, flush with the dial.
+  Each arbor rests on a loose DIN 988 shim spacer on the gear below it (gear I on one on its
+  bushing), so the gears stay at their levels whichever way up the instrument is and the hands never
+  rest on one another.
+- **Shafts**: Ø3 × 14 (sensor) and Ø5 × 16 (knob) stainless dowel pins in KWM L28 / L129 bushings;
   13 KWM plate bushings replace the turned ones. Collars are glued DIN 988 shim stacks.
-- **Thumbwheels** sit on a Misumi Ø5 × Ø4 × 7.4 mm stainless sleeve, which is also the knob shaft's
-  end stop (it replaces the 5 mm seat and the sleeve).
+- **Thumbwheels** sit straight on the Ø5 knob shafts, on a 0.4 mm shim collar, with a 2.3 mm shim
+  stack on top as the shaft's upward stop.
 - **Magnets**: Ø6 × Ø3 × 3 mm diametric rings epoxied flush on the sensor shafts' ends (no cups),
   0.7 mm above the AS5600s.
 - **Crown**: an M2 brass thumb nut on an M2 set screw, held by an M2 nut inside the wall that sets
   its 0.6 mm travel (no E-clip).
-- **Fixtures**: `shaft_jig` (aluminium, P1's thickness and hole pattern) sets every collar and gear I;
-  an 11 mm piece of the arbor-II tube is the gauge for arbor I and arbor III's mandrel; the
-  hand-setting tool's holes follow the new arbors. No length is measured.
+- **Fixtures**: `shaft_jig` (aluminium, P1's thickness and hole pattern) sets every collar and gear I
+  and is the gluing base for P2's bushings; an 11 mm piece of the arbor-II tube is the gauge for
+  arbor I and arbor III's mandrel; `hand_feeler` (spring steel, one hand thick) sets each hand; the
+  hand-setting tool presses them onto it. No length is measured.
 
-Levels moved by up to 0.9 mm because the catalogue lengths come in 0.5–1 mm steps: the gears now sit
-at 2.0, 3.8, 5.1 and 6.5 mm above P1's underside (was 2.1, 4.1, 6.1, 8.1) and the cap 2.0 mm under
-the crystal (was 1.9). Centre distances, ratios and the mesh analysis are unchanged. The carrier PCB
-is unchanged. **Cost:** about $225 in parts (seven $18 KWM packs are most of it, mostly spare) plus
-about $30 shipping, ≈ $230–260 delivered, against a $100–250 guess for the kit before set-up
-charges.
+Levels moved by up to 1.3 mm because the catalogue lengths come in steps: the gears now sit at 2.0,
+3.8, 5.1 and 6.8 mm above P1's underside (was 2.1, 4.1, 6.1, 8.1) and the cap 1.9 mm under the
+crystal, as before. Centre distances, ratios and the mesh analysis are unchanged. The carrier PCB is
+unchanged. **Cost:** about $135 in parts (six $8.50–9.75 Timesavers KWM packs, mostly spare) plus
+about $45 shipping, ≈ $180 delivered, against a $100–250 guess for the kit before set-up charges.
 
 **Deviations from the first proposal, all forced by geometry.** The sensor shafts are 14 mm, not
 12 (93600A364: a 12 mm pin can't reach from the magnet to P2). The cannon is 3 mm tall, so the
-needle arbor is two L121 (6 mm, not L121 + L29) and arbor III three bushings to 8 mm (L115 + L115 +
-L48, not L115 + L48 + L48). The P1 centre bushing is a 2 mm L90 standing 0.4 mm proud so gear I can
-run on it. DIN 988 shims start at a 3 mm bore, so the Ø2 and Ø2.5 arbors use loose 3 × 6 shims as
-spacers and arbor I needs no collar. The crown's stem is a set screw so its length can be set.
+needle arbor and arbor III are longer than first proposed. DIN 988 shims start at a 3 mm bore, so
+the Ø2 and Ø2.5 arbors use loose 3 × 6 shims as spacers and arbor I needs no collar. The crown's
+stem is a set screw so its length can be set.
 
----
+**Vendor check (14 Dec 2026), all fixed:**
+
+- *Thumbwheel sleeve not orderable* (Misumi DWSSS needs a 1 mm wall). The knob shafts are now
+  **Ø5 × 16 mm** stainless dowel pins (Accu HDP-5-16-A4), so the thumbwheel's 5 mm bore sits straight
+  on the pin over a 0.4 mm shim collar, and a glued 2.3 mm shim stack on top of it is the upward stop
+  (0.3 mm under P2). They run in **KWM L129** (bore 5.2, OD 8.7, 3 mm). In P2 the L129 is flush with
+  the underside and stands 1.4 mm above it (2.5 mm under the shell's top face). In P1 its Ø8.8 hole
+  would break the plate's edge (it would reach 53.0 mm from the centre; the edge is at 52.98), so it
+  is glued to P1's underside over a Ø5.4 clearance hole, centred by a Ø5.2 drill blank (1.0 mm to the
+  case wall, 1.4 mm above the ProS3).
+- *KWM heights run short* (Timesavers measures L115/L121 2.7, L48/L90 1.9, L28/L30 1.4). The CAD uses
+  the measured heights and tolerates ±0.1 mm on each, because nothing rests on a bushing height any
+  more: every plate bushing is glued flush with the face its collar bears on, gear I runs on a
+  0.4 mm shim, and the **hands are set by a laser-cut spring-steel feeler** (one hand thick) on the
+  hand below instead of flush with their arbors. The arbors only have to end inside their hand's hub,
+  which they do for every bushing at ±0.1 mm: arbor III is now **3 × L115** (8.1 mm), the needle arbor
+  2 × L121 (5.4 mm), and the needle gear sits on a 0.7 mm spacer. The cannon is set from its bottom
+  end (glued with P2 lying on the shaft jig, the cannon on a 0.2 mm shim), so its height doesn't
+  matter either.
+- *Sourcing*: KWM from **Timesavers** (six American-made 20-packs, $53.50; clockworks.com doesn't
+  list L121); L28 is series V (OD 5.9), so its plate holes are Ø6.0; ring magnets $15.59 per 10; Accu
+  ships from the UK (≈ $17). Movement parts now ≈ $135 + ≈ $45 shipping (was ≈ $225 + $30).
 
 ## Usability review (24 Nov 2026)
 
@@ -288,7 +309,7 @@ sites and walked the assembly guide. What it found and what changed:
 | MAX98357A now ships with a terminal block soldered on | Removal step in ASSEMBLY.md §4.1 and pcb/README |
 | X27 #2424 and speaker #1890 out of stock; #1890 only 0.25 W | X27 from multi-packs (tested at §4.4); Same Sky CMS-28468N speaker (0.5 W, 4.6 mm) |
 | Turned kit below most shops' minimum wall | Drawing split "lathe" and "tube" rows (since replaced by catalogue parts, Dec 2026) |
-| Misumi has no brass 26T thumbwheel with a 4 mm bore | 25T GEAHB0.8-25-5-A-5 (5 mm bore) on a 5 mm sleeve; wheels protrude 2.9 mm instead of 3.7 |
+| Misumi has no brass 26T thumbwheel with a 4 mm bore | 25T GEAHB0.8-25-5-A-5 (5 mm bore), now straight on a Ø5 knob shaft; wheels protrude 2.9 mm instead of 3.7 |
 | "Upload everything" ordered the case twice; held files weren't separated | One file per part in `out/sendcutsend/`; reference flats in `out/flat_patterns/`; hinge-dependent files in `out/sendcutsend_on_hold/` |
 | 38 grille slots inside SendCutSend's bend-distortion zone | Grille ring moved inward (46.2–48.9 mm), now clear; the build checks the rule; flange openings fixed by their mating parts are listed in the order notes |
 | Fasteners not sold as specified | Würth 971080244 M-F standoffs, Ettinger 005.81.0xx spacers, named sources for brass DIN 963 screws; M1.6 options |
@@ -303,7 +324,7 @@ sites and walked the assembly guide. What it found and what changed:
 - **Analog AS5600 with 6 divider resistors.** All three sensors share one fixed I2C address, so
   digital would need a mux. Analog is the simpler choice.
 - **Sensor shafts.** One pin; each gear's level is its collar's shim stack.
-- **Knob sleeves (3).** They're the thumbwheel's seat and the shaft's upward end stop. A
+- **Knob top collars (3).** The shim stack on each thumbwheel is the shaft's upward end stop. A
   thicker thumbwheel would rub P2 on a larger radius and need taller wall notches.
 - **Tools** (hinge gauge, hand-setting tool, shaft jig, gauge tube, drill blanks). Each removes a measured or
   hand-judged step.
